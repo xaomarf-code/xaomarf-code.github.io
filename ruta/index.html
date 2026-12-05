@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ruta · Salón Digital</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;background:#f5f1ea;color:#191715}
+.w{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 16px}
+.b{display:block;text-align:center;padding:16px;border-radius:14px;font-weight:700;text-decoration:none;margin:10px 0;font-size:17px}
+.mapa{background:#1a5fd0;color:#fff} .pdf{background:#191715;color:#fff} .sec{background:#fff;color:#191715;border:1px solid #d9d0c3}
+.dia{margin:-8px 0 14px;color:#5a534c}
+.mapa-ruta{width:100%;height:380px;border-radius:14px;background:#e2dacd;z-index:0}
+.pin{background:none;border:0} .pin b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#a9472a;color:#fff;font:800 15px system-ui;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin span{position:absolute;left:32px;top:5px;background:#191715;color:#fff;font:700 12px system-ui;padding:2px 6px;border-radius:6px;white-space:nowrap}
+ol.l{list-style:none;padding:0;margin:16px 0}
+.par{display:flex;gap:12px;margin-bottom:12px}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:#a9472a;color:#fff;display:grid;place-items:center;font-weight:800}
+.cuerpo{flex:1;background:#fff;border:1px solid #e2dacd;border-radius:14px;padding:14px}
+.cab{display:flex;align-items:baseline;gap:10px;font-size:19px}
+.hora{background:#191715;color:#fff;border-radius:8px;padding:2px 8px;font-weight:800;font-size:16px}
+.dir{display:block;color:#1a5fd0;font-size:14px;margin:4px 0 8px}
+.abre{margin:0 0 8px;font-size:14px;color:#5a534c}
+.pq,.tip{margin:0 0 8px;font-size:15px}
+.tip{background:#faf6f0;border-left:4px solid #a9472a;padding:8px 10px;border-radius:0 8px 8px 0}
+.demo{display:inline-block;margin-top:4px;padding:10px 14px;border:1px solid #e2dacd;border-radius:10px;font-weight:700;text-decoration:none;color:#a9472a}
+.pausa{margin:0 0 12px 46px;padding:10px 14px;border:2px dashed #d9d0c3;border-radius:12px;color:#5a534c;font-weight:600}
+.consejos{padding-left:22px} .consejos li{margin-bottom:10px}
+#guion{background:#fff;border-radius:14px;padding:4px 16px 16px;margin-top:24px}
+#guion table{border-collapse:collapse;font-size:13px;display:block;overflow-x:auto} #guion td,#guion th{border:1px solid #e2dacd;padding:6px;vertical-align:top}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid #a9472a;background:#faf6f0}
+h2{margin-top:28px} h3{margin-top:22px}
+</style></head><body><div class="w">
+<h1>Ruta de visitas</h1>
+<p class="dia">Sábado 5 de diciembre · 6 paradas a pie</p>
+<div id="mapa" class="mapa-ruta" role="img" aria-label="Mapa con las paradas numeradas"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const P=[{"c": [4.688568, -74.041403], "n": "Gatos y Perros", "h": "11:00"}, {"c": [4.6924298, -74.0438695], "n": "Zoul", "h": "11:30"}, {"c": [4.6930274, -74.0449986], "n": "Club de Corte", "h": "11:50"}, {"c": [4.695104, -74.0437444], "n": "Caprichos", "h": "12:15"}, {"c": [4.692091, -74.0441055], "n": "Mitho", "h": "14:30"}, {"c": [4.6900072, -74.0459617], "n": "La Chabatta", "h": "15:15"}];
+const m=L.map("mapa",{scrollWheelZoom:false});
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
+L.polyline(P.map(p=>p.c),{color:"#a9472a",weight:4,dashArray:"8 8"}).addTo(m);
+P.forEach((p,i)=>L.marker(p.c,{icon:L.divIcon({className:"pin",html:"<b>"+(i+1)+"</b><span>"+p.h+"</span>",iconSize:[30,30],iconAnchor:[15,15]})}).addTo(m).bindPopup("<b>"+(i+1)+". "+p.n+"</b><br>"+p.h));
+m.fitBounds(P.map(p=>p.c),{padding:[30,30]});
+</script>
+<a class="b mapa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gatos+Gatos+y+Perros%2C+Ak+9+%23106-46%2C+Bogot%C3%A1&amp;destination=La+Chabatta+Gourmet%2C+Ak+15+%23105a-68%2C+Bogot%C3%A1&amp;waypoints=Zoul+Concept%2C+Cra.+14b+%23109-22%2C+Bogot%C3%A1%7CClub+de+Corte%2C+Cl.+109+%2315-22%2C+Bogot%C3%A1%7CPeluquer%C3%ADa+Caprichos%2C+Ak+15+%23112-09%2C+Bogot%C3%A1%7CMitho+Protein+Bar%2C+Cl.+109+%2314a-21%2C+Bogot%C3%A1&amp;travelmode=walking">Abrir la ruta en Google Maps (navegación)</a>
+<ol class="l"><li class="par"><div class="num">1</div><div class="cuerpo"><div class="cab"><span class="hora">11:00</span><b>Gatos y Perros</b></div><a class="dir" href="https://www.google.com/maps/search/?api=1&query=Gatos%20Gatos%20y%20Perros%2C%20Ak%209%20%23106-46%2C%20Bogot%C3%A1">Ak 9 #106-46 · Usaquén</a><p class="abre">Hoy abren 8:00 – 18:50 · 4,6 ★ · 347 reseñas</p><p class="pq"><b>Por qué a esa hora:</b> Ya pasó la primera tanda de citas de la mañana. Si la sala está llena, pregunte por quién administra y no se quede más de 10 minutos: el resto de la mañana va justo.</p><p class="tip"><b>Para venderle:</b> No hable con el veterinario en plena consulta: busque a la recepción o a quien lleva el negocio. Abra con el número: 347 reseñas sin página web. Muestre la reserva de baño y peluquería canina, que es lo que más se repite y lo que más llamadas les quita.</p><a class="demo" href="../gatos-y-perros/">Abrir la demo</a></div></li><li class="par"><div class="num">2</div><div class="cuerpo"><div class="cab"><span class="hora">11:30</span><b>Zoul</b></div><a class="dir" href="https://www.google.com/maps/search/?api=1&query=Zoul%20Concept%2C%20Cra.%2014b%20%23109-22%2C%20Bogot%C3%A1">Cra. 14b #109-22 · Usaquén</a><p class="abre">Hoy abren 7:00 – 18:00 · 5,0 ★ · 179 reseñas</p><p class="pq"><b>Por qué a esa hora:</b> A media mañana suele haber alguien con el color puesto, esperando que actúe. Es buen momento para que la estilista mire el celular.</p><p class="tip"><b>Para venderle:</b> Hable de su trabajo, no de la web: &quot;vimos sus balayages en Google&quot;. Para un estudio de color, la web sirve para filtrar: con precios &quot;desde&quot; y un diagnóstico previo, llega la clienta que sí va a pagar un color. Muestre la portada que se abre al bajar: es la demo más vistosa.</p><a class="demo" href="../zoul-concept/">Abrir la demo</a></div></li><li class="par"><div class="num">3</div><div class="cuerpo"><div class="cab"><span class="hora">11:50</span><b>Club de Corte</b></div><a class="dir" href="https://www.google.com/maps/search/?api=1&query=Club%20de%20Corte%2C%20Cl.%20109%20%2315-22%2C%20Bogot%C3%A1">Cl. 109 #15-22 · Usaquén</a><p class="abre">Hoy abren 9:00 – 20:00 · 4,8 ★ · 99 reseñas</p><p class="pq"><b>Por qué a esa hora:</b> El sábado se llena después del mediodía: hay que llegar antes de las 12. Vaya corto.</p><p class="tip"><b>Para venderle:</b> Use un tono de igual a igual y vaya corto. Pregunte cuántos clientes se le van el sábado por tener que esperar turno: la reserva por barbero y hora se lo resuelve. Si hay un barbero libre, enséñesela a él también, porque luego se lo comenta al dueño.</p><a class="demo" href="../club-de-corte/">Abrir la demo</a></div></li><li class="par"><div class="num">4</div><div class="cuerpo"><div class="cab"><span class="hora">12:15</span><b>Caprichos</b></div><a class="dir" href="https://www.google.com/maps/search/?api=1&query=Peluquer%C3%ADa%20Caprichos%2C%20Ak%2015%20%23112-09%2C%20Bogot%C3%A1">Ak 15 #112-09, segundo piso · Usaquén</a><p class="abre">Hoy abren 8:00 – 19:00 · 4,8 ★ · 100 reseñas</p><p class="pq"><b>Por qué a esa hora:</b> Antes de que salgan a almorzar. Si están con clientas, deje el folleto y pregunte a qué hora vuelve la dueña. Es un segundo piso: en la entrada diga &quot;vengo a la peluquería&quot;.</p><p class="tip"><b>Para venderle:</b> Su punto débil es que desde la calle no se ve. Dígalo así: &quot;quien pasa por la 15 no sabe que ustedes están arriba, pero quien busca peluquería en Google sí los puede encontrar&quot;. Si está la dueña con el equipo, muéstrela a todas: la página presenta al equipo.</p><a class="demo" href="../caprichos/">Abrir la demo</a></div></li><li class="pausa">Almuerzo (12:30 a 14:15). Ningún restaurante entre 12:00 y 14:30.</li><li class="par"><div class="num">5</div><div class="cuerpo"><div class="cab"><span class="hora">14:30</span><b>Mitho</b></div><a class="dir" href="https://www.google.com/maps/search/?api=1&query=Mitho%20Protein%20Bar%2C%20Cl.%20109%20%2314a-21%2C%20Bogot%C3%A1">Cl. 109 #14a-21 · Usaquén</a><p class="abre">Hoy abren 7:00 – 15:00 · 5,0 ★ · 183 reseñas</p><p class="pq"><b>Por qué a esa hora:</b> Ya pasó el brunch y cierran a las 3. Llegue a las 2:30 en punto, no más tarde, o los encuentra cerrando caja.</p><p class="tip"><b>Para venderle:</b> Si está tranquilo, pidan un batido: entrar como clientes abre la conversación. Felicite el 5,0 y enseñe el asistente con &quot;después del gym&quot;. Ellos viven de Instagram: la web es lo que les sale en Google a quien no los sigue.</p><a class="demo" href="../mitho/">Abrir la demo</a></div></li><li class="par"><div class="num">6</div><div class="cuerpo"><div class="cab"><span class="hora">15:15</span><b>La Chabatta</b></div><a class="dir" href="https://www.google.com/maps/search/?api=1&query=La%20Chabatta%20Gourmet%2C%20Ak%2015%20%23105a-68%2C%20Bogot%C3%A1">Ak 15 #105a-68 · Usaquén</a><p class="abre">Hoy abren 12:00 – 20:00 · 4,6 ★ · 126 reseñas</p><p class="pq"><b>Por qué a esa hora:</b> Nunca de 12:00 a 14:30, que están sirviendo almuerzos. A las 3 ya pasó el almuerzo y todavía no llega la noche.</p><p class="tip"><b>Para venderle:</b> Pregunte por el dueño o el administrador, no por el mesero. Enséñele su carta con sus platos y la reserva de mesa. Si dice que ya está en Rappi, explíquele que por la web el pedido llega a su WhatsApp y no paga comisión.</p><a class="demo" href="../la-chabatta/">Abrir la demo</a></div></li></ol>
+<h2>Consejos para venderles</h2>
+<ol class="consejos"><li><b>Justo después del saludo, un dato de ellos</b> Nombre la nota y las reseñas en Google o una foto suya antes de explicar qué hacen. Así se nota que vinieron por ellos, no a repartir volantes.</li><li><b>Póngales el celular en la mano</b> Uno habla y el otro le pasa el celular. Que baje con el dedo y vea las animaciones. Quien la toca se la imagina como suya.</li><li><b>Pregunte y calle</b> Después de mostrar la demo, haga una sola pregunta (&quot;¿hoy cómo les piden las citas?&quot;) y espere. Lo que conteste es lo que usted vende después.</li><li><b>Venda tiempo y clientes, no tecnología</b> Diga &quot;le llegan las citas por WhatsApp sin contestar el teléfono&quot; o &quot;la encuentran en Google&quot;. No diga hosting, dominio ni SEO.</li><li><b>El precio, solo si lo piden</b> Si preguntan, contésteles claro y sin rodeos: $350.000 de una sola vez, sin mensualidad. Saque la tarifa y deje que la lean.</li><li><b>Un sí pequeño</b> No pida que firmen hoy. Pida algo fácil de aceptar: el WhatsApp para mandarle la demo, o que le envíe el logo y los precios.</li><li><b>Siempre deje algo</b> La propuesta A5 y la tarjeta con QR, aunque digan que no. Así muchos la miran en la noche con calma.</li><li><b>Anote y haga seguimiento</b> Al salir, apunte con quién habló, qué le dijo y cuándo escribirle. Escríbale el lunes o el martes por WhatsApp con el enlace de su demo.</li><li><b>Si no está el dueño</b> Pregunte cómo se llama y a qué hora lo encuentra. Deje la propuesta a su nombre y vuelva ese mismo día, si cae de camino.</li><li><b>Horarios de la demo</b> Los horarios y precios de las demos son de ejemplo. Si se lo hacen ver, dígale que sí, que se ponen los suyos al terminarla, y aproveche para pedírselos.</li></ol>
+<a class="b pdf" href="folletos-A5.pdf" download>Descargar folletos A5 con el estilo de cada demo</a><a class="b pdf" href="tarifa-A4.pdf" download>Descargar tarifa de precios</a><a class="b sec" href="tarjetas-contacto-A4.pdf" download>Descargar nuestras tarjetas de contacto</a><a class="b sec" href="tarjetas-A4.pdf" download>Descargar tarjetas con QR de cada demo</a>
+<a class="b sec" href="#guion">Ir al guion</a>
+<div id="guion"><h1>Guion de la visita · Salón Digital · Ronda 2</h1>
+<p>Ruta por Usaquén (calles 105–112, entre la Cra. 9 y la Av. 15). Seis negocios de tipos distintos: dos peluquerías, una barbería, dos restaurantes y una veterinaria.
+Llevar: celular con batería, las tarjetas recortadas (2 por local), las propuestas A5, la tarifa y nuestras tarjetas de contacto.</p>
+<p>Todas las demos llevan <strong>fotos reales del negocio</strong> sacadas de su ficha de Google Maps. Dígalo: "las fotos son las de ustedes, las sacamos de Google".</p>
+<h2>1. Ruta a pie (sábado)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hora</th>
+<th>Local</th>
+<th>Dirección</th>
+<th>Abren hoy</th>
+<th>Desde el anterior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>11:00</td>
+<td><strong>Gatos Gatos y Perros</strong> (veterinaria)</td>
+<td>Ak 9 #106-46</td>
+<td>8:00–18:50</td>
+<td>Punto de salida</td>
+</tr>
+<tr>
+<td>2</td>
+<td>11:30</td>
+<td><strong>Zoul Concept</strong> (peluquería, color)</td>
+<td>Cra. 14b #109-22</td>
+<td>7:00–18:00</td>
+<td>8–10 min a pie, subiendo hacia la 109</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11:50</td>
+<td><strong>Club de Corte</strong> (barbería)</td>
+<td>Cl. 109 #15-22</td>
+<td>9:00–20:00</td>
+<td>Por la Cl. 109, 2 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12:15</td>
+<td><strong>Peluquería Caprichos</strong> (segundo piso)</td>
+<td>Ak 15 #112-09</td>
+<td>8:00–19:00</td>
+<td>Subiendo por la Av. 15, 4–5 min</td>
+</tr>
+<tr>
+<td>—</td>
+<td>12:30–14:15</td>
+<td><strong>Almuerzo</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>14:30</td>
+<td><strong>Mitho Protein Bar</strong> (comida saludable)</td>
+<td>Cl. 109 #14a-21</td>
+<td>7:00–15:00</td>
+<td>Bajando hacia la 109, 5 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15:15</td>
+<td><strong>La Chabatta Gourmet</strong> (restaurante)</td>
+<td>Ak 15 #105a-68</td>
+<td>12:00–20:00</td>
+<td>Bajando por la Av. 15, 8–10 min</td>
+</tr>
+</tbody>
+</table>
+<p>Unos 2 km a pie en total. <strong>A los restaurantes, nunca entre 12:00 y 14:30.</strong> Mitho cierra a las 3: a las 2:30 en punto, sin falta.</p>
+<h2>2. Antes de entrar (10 segundos)</h2>
+<ul>
+<li>Abrir la demo del local en el celular y dejarla en la portada.</li>
+<li>Mirar si está el dueño o la dueña. Si no, pedir el nombre y dejar la propuesta A5 con la tarjeta.</li>
+<li>Uno habla y el otro sostiene el celular.</li>
+</ul>
+<h2>3. Guion de puerta (60 segundos)</h2>
+<p>Estructura: saludo, por qué vinimos a ellos, la demo en la mano, una pregunta y la tarjeta. No vender: mostrar y preguntar.</p>
+<h3>1 · Gatos Gatos y Perros (sin web, 4,6 con 347 reseñas)</h3>
+<blockquote>
+<p>"Buenos días, ¿cómo está? Soy Alejandro y él es Nicolás, hacemos páginas web para negocios aquí en Usaquén.
+Vimos que ustedes tienen 347 reseñas en Google, muchísimas para una veterinaria de barrio, pero no tienen página. Le hicimos esta muestra con sus fotos, mire <em>(le pasa el celular)</em>.
+El dueño de la mascota escoge consulta, vacuna o baño, el día y la hora, y la cita le llega a usted por WhatsApp. Y aquí abajo, si escribe "mi gato no quiere comer", el asistente le dice qué servicio pedir.
+¿Hoy cómo les piden las citas, por teléfono?"</p>
+</blockquote>
+<p>Si pregunta por el asistente: "No da consejos médicos: orienta al servicio y siempre recomienda la consulta."</p>
+<h3>2 · Zoul Concept (sin web, 5,0 con 179 reseñas)</h3>
+<blockquote>
+<p>"Buenos días, qué pena interrumpirla. Soy Alejandro y él es Nicolás, hacemos páginas web para salones aquí en Usaquén.
+Vimos sus trabajos de color en Google, los balayages, y le montamos esta página con esas fotos <em>(le pasa el celular)</em>. Quien la encuentra en Maps ve los servicios con precio y aparta su cita, con diagnóstico de color incluido.
+¿Hoy las citas se las piden por Instagram o por WhatsApp?"</p>
+</blockquote>
+<h3>3 · Club de Corte (sin web, 4,8 con 99 reseñas)</h3>
+<blockquote>
+<p>"¿Qué más, cómo va? Somos Alejandro y Nicolás, hacemos páginas web para negocios aquí en la 109.
+Le hicimos esta a Club de Corte con las fotos de su barbería <em>(le pasa el celular)</em>. El cliente escoge corte, barba o los dos, el día y la hora, y llega directo a la silla. Usted recibe el turno por WhatsApp y cada mañana el resumen del día.
+¿Hoy los clientes llegan sin cita o les escriben antes?"</p>
+</blockquote>
+<h3>4 · Peluquería Caprichos (solo Instagram, 4,8 con 100 reseñas)</h3>
+<p>Está en segundo piso: en la entrada diga "vengo a la peluquería".</p>
+<blockquote>
+<p>"Buenos días, ¿cómo está? Somos Alejandro y Nicolás, hacemos webs para salones aquí cerca.
+Le hicimos esta muestra a Caprichos con las fotos de su salón <em>(le pasa el celular)</em>. Aquí la clienta escoge el servicio, el día y la hora, y le llega la cita por WhatsApp. Si escribe "tengo una boda", el asistente le recomienda peinado y cepillado con precio.
+¿Cómo les piden hoy las citas?"</p>
+</blockquote>
+<h3>5 · Mitho Protein Bar (solo Instagram, 5,0 con 183 reseñas)</h3>
+<blockquote>
+<p>"Hola, buenos días. Somos Alejandro y Nicolás, hacemos webs para negocios del barrio.
+Ustedes tienen 5,0 con 183 reseñas, eso no lo tiene nadie, pero en Google solo aparece el Instagram. Le hicimos esta página con sus fotos y una carta de ejemplo: bowls, waffles, batidos <em>(le pasa el celular)</em>.
+Aquí abajo hay un asistente: si el cliente escribe "después del gym" le recomienda qué pedir, con precio.
+¿Les piden mucho a domicilio?"</p>
+</blockquote>
+<h3>6 · La Chabatta Gourmet (solo Instagram, 4,6 con 126 reseñas)</h3>
+<blockquote>
+<p>"Buenas, ¿me regala un minuto? Somos Alejandro y Nicolás, hacemos webs para negocios del barrio.
+Vimos su carta en Google, la del volante amarillo, y le montamos esta página con sus platos: bolognesa, alfredo pollo, el plátano italiano, el osobuco <em>(le pasa el celular)</em>.
+Aquí la gente reserva mesa: escoge para cuántos, el día y la hora, y la reserva le llega por WhatsApp. Los precios los pusimos de ejemplo, se cambian por los suyos.
+¿Los domicilios hoy les llegan por WhatsApp o por Rappi?"</p>
+</blockquote>
+<p>Al final de cada visita: <em>(Escuchar.)</em> "Le dejo la tarjeta con el código para que la mire con calma. Si le gusta, la terminamos con su logo y sus precios."</p>
+<h2>4. Objeciones (respuestas cortas)</h2>
+<p><strong>"Ya tengo Instagram."</strong></p>
+<blockquote>
+<p>"Perfecto, sígalo usando. La web no lo reemplaza: es lo que sale en Google cuando alguien que no los sigue los busca. Y desde el Instagram pone el enlace para que reserven ahí mismo."</p>
+</blockquote>
+<p><strong>"Ya estamos en Rappi."</strong> (restaurantes)</p>
+<blockquote>
+<p>"Muy bien, no hay que salirse. La web es para el cliente que ya los conoce: pide por su WhatsApp y ese pedido no paga comisión de la app."</p>
+</blockquote>
+<p><strong>"¿Cuánto cuesta?"</strong></p>
+<blockquote>
+<p>"$350.000 de una sola vez por la web, sin mensualidad. Si quiere el asistente o las reservas por WhatsApp, son extras con una cuota pequeña al mes. Aquí está todo <em>(la tarifa)</em>."</p>
+</blockquote>
+<p><strong>"No tengo tiempo."</strong></p>
+<blockquote>
+<p>"Por eso venimos con ella hecha. Usted solo nos manda el logo, los precios y unas fotos por WhatsApp. El resto lo hacemos nosotros."</p>
+</blockquote>
+<p><strong>"Déjeme pensarlo."</strong></p>
+<blockquote>
+<p>"Claro, con calma. Con el código de la tarjeta ve su demo cuando quiera. ¿Le escribo el lunes por WhatsApp para saber qué opina? ¿A qué número?"</p>
+</blockquote>
+<p><strong>"Mi sobrino me la hace."</strong></p>
+<blockquote>
+<p>"Qué bien que tenga quien le ayude. Muéstrele esta demo como idea. Y si se le complica, aquí estamos."</p>
+</blockquote>
+<h2>5. Si dice que sí: qué pedir</h2>
+<p>Pídalo todo por WhatsApp para que quede por escrito:</p>
+<ul>
+<li>[ ] <strong>Logo</strong> (mejor en PNG o PDF; si no tiene, una foto del aviso del local)</li>
+<li>[ ] <strong>Fotos</strong>: 6 a 10 del local y de trabajos (del celular está bien, en horizontal y con buena luz)</li>
+<li>[ ] <strong>Lista de servicios</strong> con <strong>precio</strong> y <strong>cuánto dura</strong> cada uno (restaurante: <strong>la carta</strong> con precios)</li>
+<li>[ ] <strong>Horario</strong> real (incluyendo festivos y si atienden domingos)</li>
+<li>[ ] <strong>WhatsApp de reservas</strong> (a qué número deben llegar las citas)</li>
+<li>[ ] <strong>Instagram / Facebook</strong> (enlaces)</li>
+<li>[ ] <strong>Ficha de Google</strong>: que nos invite como administradores en su Perfil de Empresa (o que nos dé acceso para poner el enlace de citas)</li>
+<li>[ ] Si usa Lizto / Fresha / AgendaPro: el <strong>enlace de reservas</strong> que ya tiene</li>
+<li>[ ] Nombre de la persona encargada y mejor hora para escribirle</li>
+</ul>
+<p>Cuando lleguen las fotos: guardarlas en <code>fotos/&lt;slug&gt;/</code> (la de portada llamada <code>portada.jpg</code>, el logo como <code>logo.png</code> o <code>logo.svg</code>) y ejecutar <code>make build deploy</code>.</p></div>
+</div></body></html>
