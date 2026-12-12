@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Globo Club de Tenis · Propuesta de diseño</title>
+<meta name="description" content="Propuesta de diseño de página web para Globo Club de Tenis, preparada por Salón Digital. No es la web oficial del negocio.">
+<meta name="theme-color" content="#0f1714">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/v3/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/v3/fonts/spacegrotesk-v.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/f0-900.webp" imagesrcset="img/f0-900.webp 900w, img/f0-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+@font-face{font-family:"DM Serif";src:url(../assets/v3/fonts/dmserif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Serif";src:url(../assets/v3/fonts/dmserif-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(../assets/v3/fonts/spacegrotesk-v.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../assets/v3/fonts/cormorant-v.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Delafield";src:url(../assets/v3/fonts/delafield.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Oswald";src:url(../assets/v3/fonts/oswald-v.woff2) format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
+/* v3 · base común: cada estilo define sus variables y su maquetación. Aquí solo va lo que comparten
+   (reserva, asistente, WhatsApp, horario, animaciones). */
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f4f1ec;--bg2:#ebe6de;--ink:#1d1a17;--muted:#6b635b;--line:rgba(29,26,23,.14);--acc:#8a5a44;--card:#fffdf9;
+  --dark:#171412;--on-dark:#f2ede6;--muted-dark:#aaa198;--line-dark:rgba(242,237,230,.16);--card-dark:#221e1b;
+  --r:0px;--rb:0px;--ft:Georgia,serif;--fb:system-ui,-apple-system,"Segoe UI",sans-serif;--caps:uppercase;--track:.14em;
+  --ease:cubic-bezier(.2,.7,.1,1);--ease-io:cubic-bezier(.7,0,.2,1)}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:84px}
+html.lenis,html.lenis body{height:auto}
+.lenis-smooth{scroll-behavior:auto!important}
+.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p,figure,h1,h2,h3,h4,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1440px;width:100%;margin:0 auto;padding:0 20px;position:relative}
+@media(min-width:760px){.wrap{padding:0 40px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:var(--rb);border:1px solid transparent;font:500 14px/1.2 var(--fb);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease),border-color .25s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-borde{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-wa{background:#177a40;color:#fff}
+
+/* Cinta de demo */
+.cinta{position:fixed;top:0;left:0;right:0;z-index:60;height:26px;display:flex;align-items:center;justify-content:center;padding:0 10px;background:#0d0c0b;color:#e9e4dc;font:400 11px/1 system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.cinta span{overflow:hidden;text-overflow:ellipsis}
+
+/* Barra: se esconde al bajar y vuelve al subir */
+.barra{position:fixed;top:26px;left:0;right:0;z-index:50;transition:transform .45s var(--ease),background .35s,color .35s,box-shadow .35s}
+.barra.oculta{transform:translateY(-130%)}
+
+/* ---------- Animaciones (solo con JS y sin "reducir movimiento") ---------- */
+.js [data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js [data-split] .wi{display:inline-block;transform:translateY(108%);transition:transform 1.05s var(--ease);transition-delay:calc(var(--i,0) * 55ms + var(--d,0ms))}
+.js [data-split].in .wi{transform:none}
+.js [data-rv]{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0ms)}
+.js [data-rv].in{opacity:1;transform:none}
+.js [data-rv="fade"]{transform:none}
+.js [data-rv="izq"]{transform:translateX(-40px)}
+.js [data-rv="zoom"]{transform:scale(.92)}
+.rv-img{position:relative;overflow:hidden;isolation:isolate}
+.rv-img img{transition:transform 1.6s var(--ease)}
+.js .rv-img img{transform:scale(1.18)}
+.js .rv-img::after{content:"";position:absolute;inset:-1px;background:var(--telon,var(--bg));transform-origin:50% 0;transition:transform 1.15s var(--ease-io);transition-delay:var(--d,0ms);z-index:2}
+.js .rv-img.in img{transform:scale(1)}
+.js .rv-img.in::after{transform:scaleY(0)}
+[data-par]{will-change:transform}
+.marquesina{overflow:hidden;white-space:nowrap;user-select:none}
+.marquesina .pista{display:inline-flex;will-change:transform}
+.cursor-foto{position:fixed;left:0;top:0;z-index:45;width:260px;aspect-ratio:4/5;pointer-events:none;overflow:hidden;border-radius:var(--r);opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .3s,transform .4s var(--ease)}
+.cursor-foto.on{opacity:1}
+.cursor-foto img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){
+  .js [data-split] .wi,.js [data-rv],.js .rv-img img{transform:none!important;opacity:1!important;transition:none!important}
+  .js .rv-img::after{display:none}
+  .marquesina .pista{transform:none!important}
+}
+
+/* ---------- Asistente ---------- */
+.asistente{border:1px solid var(--as-line,var(--line-dark));background:var(--as-bg,var(--card-dark));color:var(--as-ink,var(--on-dark));border-radius:var(--r);overflow:hidden;max-width:620px}
+.as-cab{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:15px 18px;font-size:14px;font-weight:600;border-bottom:1px solid var(--as-line,var(--line-dark))}
+.as-cab small{flex-basis:100%;font-size:12.5px;font-weight:400;opacity:.7;padding-left:19px}
+.as-punto{width:9px;height:9px;border-radius:50%;background:#3bb273;box-shadow:0 0 0 3px rgba(59,178,115,.22);animation:latido 2s infinite}
+@keyframes latido{50%{box-shadow:0 0 0 6px rgba(59,178,115,.05)}}
+.as-chat{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px;max-height:440px;min-height:150px;overflow-y:auto;overscroll-behavior:contain}
+.as-msg{max-width:90%;padding:11px 14px;font-size:15px;line-height:1.5;border-radius:calc(var(--r) * .6);animation:aparece .45s var(--ease)}
+@keyframes aparece{from{opacity:0;transform:translateY(8px)}}
+.as-ia{align-self:flex-start;background:var(--as-burbuja,rgba(255,255,255,.07));border:1px solid var(--as-line,var(--line-dark))}
+.as-yo{align-self:flex-end;background:var(--as-yo,var(--on-dark));color:var(--as-yo-ink,var(--dark))}
+.as-escribiendo{opacity:.65;font-style:italic}
+.as-recs{margin:10px 0 0}
+.as-recs li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--as-line,var(--line-dark))}
+.as-recs b{display:block;font-weight:600;font-size:14.5px}
+.as-recs small{opacity:.7;font-size:13px}
+.as-reservar{min-height:40px;min-width:40px;padding:8px 14px;background:var(--acc);border:0;border-radius:var(--rb);color:#fff;font:600 12px/1 var(--fb);letter-spacing:.04em;cursor:pointer;flex:none}
+.as-sugerencias{display:flex;gap:8px;overflow-x:auto;padding:0 18px 14px;scrollbar-width:none}
+.as-sugerencias::-webkit-scrollbar{display:none}
+.as-sugerencias button{flex:none;min-height:40px;padding:8px 15px;border:1px solid var(--as-line,var(--line-dark));border-radius:var(--rb);background:transparent;font-size:14px;cursor:pointer;transition:background .2s}
+.as-sugerencias button:hover{background:rgba(127,127,127,.12)}
+.as-form{display:flex;gap:8px;padding:12px 18px 18px;border-top:1px solid var(--as-line,var(--line-dark))}
+.as-form input{flex:1;min-width:0;min-height:50px;padding:10px 14px;border:1px solid var(--as-line,var(--line-dark));border-radius:var(--rb);background:transparent;color:inherit;font:400 16px var(--fb)}
+.as-form input::placeholder{color:inherit;opacity:.5}
+.as-form .btn{padding:10px 18px;background:var(--as-btn,var(--on-dark));color:var(--as-btn-ink,var(--dark))}
+.nota-demo{font-size:13px;opacity:.7;margin-top:14px;line-height:1.5}
+
+/* ---------- Reserva ---------- */
+.reserva-caja{background:var(--res-bg,var(--card));color:var(--res-ink,var(--ink));border:1px solid var(--res-line,var(--line));border-radius:var(--r);padding:22px 18px 24px;max-width:620px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.reserva-caja{--line-r:var(--res-line,var(--line))}
+.pasos{display:flex;gap:6px;margin:0 0 20px}
+.pasos li{flex:1;height:3px;border-radius:3px;background:var(--line-r);transition:background .4s}
+.pasos li.hecho{background:var(--acc)}
+.panel{animation:aparece .5s var(--ease)}
+.paso-titulo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+.paso-titulo h3{font:var(--res-h,600 18px/1.25 var(--fb))}
+.paso-titulo span{font-size:12px;opacity:.6;white-space:nowrap}
+.opciones{display:grid;gap:8px}
+.opcion{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:12px 16px;border:1px solid var(--line-r);border-radius:calc(var(--r) * .6);background:transparent;font:400 15px/1.35 var(--fb);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.opcion:hover{border-color:var(--acc)}
+.opcion b{display:block;font-weight:600;font-size:15px}
+.opcion small{opacity:.65;font-size:13px}
+.opcion .precio{font-weight:600;white-space:nowrap}
+.opcion[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.aviso{margin-top:14px;padding:12px 14px;border:1px dashed var(--line-r);font-size:14px}
+.mes{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cab{font-size:11px;text-align:center;opacity:.6;padding-bottom:4px}
+.dia{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;min-height:44px;border:1px solid var(--line-r);border-radius:calc(var(--r) * .4);background:transparent;font:600 16px/1 var(--fb);cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+.dia:hover:not(:disabled){border-color:var(--acc)}
+.dia small{font-size:10px;font-weight:400;opacity:.65;margin-top:3px}
+.dia:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.dia.vacio{border:0}
+.dia[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hora{min-height:46px;border:1px solid var(--line-r);border-radius:calc(var(--r) * .4);background:transparent;font:500 15px/1 var(--fb);cursor:pointer}
+.hora:hover:not(:disabled){border-color:var(--acc)}
+.hora:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.hora[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.leyenda{font-size:13px;opacity:.65;margin-top:12px}
+.nav-paso{display:flex;gap:10px;margin-top:18px}
+.nav-paso .btn{flex:1}
+.reserva-caja .btn-borde{color:inherit;border-color:var(--line-r)}
+.reserva-caja .btn-ink{background:var(--acc);color:#fff}
+.campo{display:block;margin-bottom:14px}
+.campo span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.campo input{width:100%;min-height:50px;padding:10px 14px;border:1px solid var(--line-r);border-radius:calc(var(--r) * .5);background:#fff;color:#1d1a17;font:400 16px var(--fb)}
+.campo input:focus,.as-form input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.error{color:#c0392b;font-size:14px;min-height:1.2em}
+.ok{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;margin-bottom:14px}
+.ok i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-size:16px}
+.resumen dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.resumen dt{opacity:.6;font-size:13px}
+.wa-vista{margin-top:16px;overflow:hidden;border-radius:12px;max-width:520px;box-shadow:0 20px 40px -28px rgba(0,0,0,.4);border:1px solid rgba(0,0,0,.06)}
+.wa-vista header{background:#075e54;color:#fff;padding:10px 14px;font:500 14px/1.3 system-ui,sans-serif}
+.wa-vista header small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.wa-chat{background:#e9dfd4;padding:14px}
+.wa-cliente .wa-chat{background:#ece5dd}
+.burbuja{background:#fff;color:#111;border-radius:8px 8px 8px 2px;padding:10px 12px;font:400 14.5px/1.45 system-ui,sans-serif;max-width:94%;box-shadow:0 1px 1px rgba(0,0,0,.12);white-space:pre-line}
+.burbuja time{display:block;text-align:right;font-size:11px;color:#666;margin-top:4px}
+.acciones-fin{display:grid;gap:8px;margin-top:18px}
+
+/* Horario */
+.horario{width:100%;border-collapse:collapse;font-size:15px}
+.horario td{padding:13px 0;border-bottom:1px solid var(--h-line,var(--line))}
+.horario td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.horario .cerrado td{opacity:.72}
+.horario .hoy td{font-weight:700}
+.horario .hoy td:first-child::after{content:" · hoy";font-weight:400;opacity:.6}
+.mapa{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.mapa iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.4)}
+.tel{white-space:nowrap}
+
+/* Botón fijo inferior (móvil) */
+.fijo{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;transform:translateY(140%);transition:transform .45s var(--ease)}
+.fijo.visible{transform:none}
+.fijo .btn{flex:1;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.fijo .btn-wa{flex:0 0 54px;padding:0}
+@media(min-width:900px){.fijo{display:none}}
+.pie-nota{opacity:.85;font-size:13px}
+.cinta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+.cinta button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+/* Ventana del dueño */
+.dueno{width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;border:0;border-radius:16px;background:#fff;color:#1d1a17;font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 40px 80px -20px rgba(0,0,0,.45)}
+.dueno::backdrop{background:rgba(15,13,12,.55)}
+.dueno-cab{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:1}
+.dueno-cab p{font-weight:600;font-size:16px}
+.dueno-x{width:36px;height:36px;border:0;border-radius:50%;background:#f2f0ed;font-size:22px;line-height:1;cursor:pointer}
+.dueno-cuerpo{padding:16px 18px 20px}
+.dueno-lista{display:grid;gap:10px;margin-bottom:6px}
+.dueno-lista li{padding-left:16px;border-left:2px solid #177a40;color:#555;font-size:14px}
+.dueno-lista b{display:block;color:#1d1a17;font-size:15px}
+.dueno-nota{font-size:13px;color:#777;margin-top:14px}
+.btn-dueno{background:none;border:0;padding:6px 0;font:inherit;font-size:14px;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.btn-dueno:hover{opacity:1}
+.dueno-fila{margin-top:16px}
+
+.marca svg{display:block;height:var(--logo-h,38px);width:auto}
+.pie-marca svg{display:block;height:var(--logo-pie,64px);width:auto}
+/* Opiniones (cada estilo ajusta colores y letra) */
+.op-cab{display:grid;gap:10px;margin-bottom:36px}
+.op-nota{font-size:15px;opacity:.75}
+.op-lista{display:grid;gap:14px}
+.op-lista li{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.op-est{color:#d89b2b;letter-spacing:.12em;font-size:14px}
+.op-lista blockquote{margin:0;font-size:17px;line-height:1.55;flex:1}
+.op-quien{font-size:14px;opacity:.65}
+@media(min-width:900px){.op-cab{grid-template-columns:1fr auto;align-items:end;margin-bottom:48px}.op-lista{grid-template-columns:repeat(3,1fr);gap:20px}}
+.marca svg,.pie-marca svg{text-transform:none;letter-spacing:0;font-style:normal;font-weight:400}
+.cinta i{font-style:normal}.c-corto{display:none}@media(max-width:699px){.c-largo{display:none}.c-corto{display:inline}}
+.marca svg,.pie-marca svg{max-width:100%}
+
+:root{--acc:#d4f03a}
+/* Estilo "saque": club de tenis de noche. Verde casi negro, verde limón y blanco hueso.
+   DM Serif (títulos, cursiva en la portada), Space Grotesk (texto), Cormorant (logo), Delafield (palabra a mano). */
+:root{--bg:#0f1714;--bg2:#0b120f;--ink:#eef0e4;--muted:#a3ad9d;--line:rgba(238,240,228,.1);--acc:#d8f23f;--card:#16201b;
+  --dark:#0b120f;--on-dark:#eef0e4;--muted-dark:#a3ad9d;--line-dark:rgba(238,240,228,.12);--card-dark:#16201b;
+  --verde:#1d5a33;--claro:#f1f4ec;--tinta:#111a15;
+  --r:22px;--rb:999px;--ft:"DM Serif",Georgia,serif;--fb:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --as-bg:#fff;--as-ink:#111a15;--as-line:#dfe4da;--as-burbuja:#f3f5ef;--as-yo:#1d5a33;--as-yo-ink:#fff;--as-btn:#1d5a33;--as-btn-ink:#fff;
+  --res-bg:#fff;--res-ink:#111a15;--res-line:#e2e7dd;--ease:cubic-bezier(.22,.8,.2,1)}
+body{font:400 16px/1.55 var(--fb);background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:var(--ft);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+html{scroll-padding-top:90px}
+.mano{font-family:"Delafield",cursive;color:var(--acc);font-size:1.3em;line-height:.6;letter-spacing:0;padding:0 .08em 0 .04em;display:inline-block;transform:translateY(-.12em) rotate(-4deg)}
+.ci{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;flex:none;transition:transform .3s var(--ease)}
+.ci svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.b-lima,.b-sombra{display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:6px 7px 6px 20px;border-radius:999px;font:500 14px/1 var(--fb);text-decoration:none;cursor:pointer;border:0;transition:background .25s,box-shadow .3s,transform .25s}
+.b-lima{background:var(--acc);color:#111a15;box-shadow:0 0 0 0 rgba(216,242,63,.4)}
+.b-lima .ci{background:#111a15;color:var(--acc)}
+.b-lima:hover{box-shadow:0 0 30px 0 rgba(216,242,63,.35)}
+.b-sombra{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.b-sombra .ci{background:var(--acc);color:#111a15}
+.b-sombra:hover{background:rgba(255,255,255,.12)}
+.b-lima:hover .ci,.b-sombra:hover .ci,.t-btn:hover .ci{transform:rotate(45deg)}
+.b-chico{min-height:40px;font-size:13px;padding:5px 6px 5px 16px;gap:10px}
+.b-chico .ci{width:24px;height:24px}
+
+/* Barra: transparente sobre la portada */
+.barra{display:flex;align-items:center;justify-content:space-between;height:74px;padding:0 20px;background:transparent;transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
+.barra.solida{background:rgba(15,23,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.marca{font:500 24px/1 "Cormorant",Georgia,serif;letter-spacing:.32em;text-decoration:none;color:var(--ink)}
+.menu{display:flex;align-items:center;gap:34px;font:500 11px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase}
+.menu>a:not(.ovalo){text-decoration:none;color:#c9d0c0;padding:8px 0;position:relative}
+.menu>a.activo{color:var(--ink)}
+.menu>a.activo::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--acc)}
+.ovalo{padding:15px 26px;border:1px solid rgba(238,240,228,.55);border-radius:999px;text-decoration:none;transition:background .25s,color .25s}
+.ovalo:hover{background:var(--ink);color:var(--bg)}
+@media(min-width:760px){.barra{padding:0 36px;height:88px}}
+@media(max-width:699px){.menu>a:not(.ovalo){display:none}.ovalo{padding:12px 18px}.marca{font-size:20px}}
+
+/* Portada */
+.heroe{position:relative;height:560vh;background:#070b09}
+.h-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#070b09}
+.h-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity}
+.h-velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,9,.55) 0,rgba(7,11,9,0) 22%,rgba(7,11,9,0) 55%,rgba(7,11,9,.7) 100%),
+  rgba(7,11,9,calc(var(--fin,0) * .45))}
+.h-intro{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 60% 45% at 50% 55%,#13211a 0,#070b09 70%)}
+.h-rayos{position:absolute;inset:-20%;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(216,242,63,.0) 0deg,rgba(220,240,200,.09) 1.2deg,rgba(216,242,63,0) 3deg,rgba(0,0,0,0) 7deg);
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 0,transparent 12%,#000 40%,transparent 75%);mask:radial-gradient(circle at 50% 50%,transparent 0,transparent 12%,#000 40%,transparent 75%)}
+.h-logo{position:relative;display:flex;align-items:center;justify-content:center;gap:0;margin:0;font:400 clamp(90px,21vw,330px)/1 "Cormorant",Georgia,serif;letter-spacing:.12em;color:#eceee6}
+.h-l{display:inline-block;will-change:transform,opacity;color:#eceee6;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+@supports (-webkit-background-clip:text){.h-l{color:transparent;background:linear-gradient(180deg,#fbfbf6 25%,#b9bdb2 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none}}
+.h-bola{width:.72em;height:.72em;margin:0 .12em 0 .02em;border-radius:50%;will-change:transform,opacity;
+  filter:drop-shadow(0 0 40px rgba(216,242,63,.25)) drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.h-baja{position:absolute;left:50%;bottom:34px;width:22px;height:22px;margin-left:-11px;color:#cfd5c7;animation:baja 2s infinite}
+.h-baja svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6}
+@keyframes baja{50%{transform:translateY(6px);opacity:.5}}
+.h-txt{position:absolute;z-index:3;visibility:hidden;opacity:0;will-change:opacity,transform}
+.h-izq-abajo{left:6vw;bottom:15vh;max-width:620px}
+.h-der-abajo{right:6vw;bottom:15vh;max-width:560px;text-align:right}
+.h-eti{font:600 12px/1 var(--fb);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+.h-frase{font:italic 400 clamp(34px,4.4vw,64px)/1.06 var(--ft);color:#f6f7ef;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.h-der-abajo .h-frase{color:rgba(246,247,239,.88)}
+.h-fin{left:0;right:0;top:15vh;text-align:center;padding:0 20px}
+.h-caja{display:inline-block;padding:6px 10px;border:1px solid rgba(216,242,63,.6);color:var(--acc);font:600 11px/1 var(--fb);letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+.h-fin h2{font-size:clamp(46px,6.4vw,96px);color:#f6f7ef}
+.h-fin .mano{font-size:1.25em}
+.h-p{max-width:520px;margin:22px auto 30px;color:#d9ded2;font-size:15px;line-height:1.6}
+.h-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.heroe.quieto{height:auto}.heroe.quieto .h-pin{position:relative}.heroe.quieto .h-txt:not(.h-fin){display:none}.heroe.quieto .h-fin{visibility:visible;opacity:1}
+@media(max-width:699px){
+  .heroe{height:520vh}
+  .h-izq-abajo,.h-der-abajo{left:22px;right:22px;bottom:17vh;text-align:left}
+  .h-fin{top:13vh}
+  .h-logo{letter-spacing:.06em}
+}
+
+/* Canchas */
+.canchas{position:relative;padding:110px 0 30px;background:radial-gradient(ellipse 60% 340px at 50% 0,rgba(216,242,63,.06),transparent 70%),var(--bg)}
+.c-cab{max-width:560px;margin-bottom:30px}
+.c-cab h2{font-size:clamp(38px,4.2vw,58px);color:#e9f7b0}
+.c-cab h2 .mano{font-size:1.5em}
+.c-cab p{margin-top:18px;color:var(--muted);font-size:15px}
+.c-filtros{display:flex;flex-wrap:wrap;gap:4px;width:max-content;max-width:100%;margin:0 auto 40px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.c-filtros button{min-height:42px;padding:8px 20px;border:0;border-radius:999px;background:transparent;color:#c9d0c0;font:500 14px/1 var(--fb);cursor:pointer;transition:background .25s,color .25s}
+.c-filtros button[aria-pressed="true"]{background:rgba(216,242,63,.12);color:var(--acc);box-shadow:inset 0 0 0 1px rgba(216,242,63,.35)}
+.c-rej{display:grid;grid-template-columns:1fr;gap:22px}
+.c-tarj{position:relative;display:flex;flex-direction:column;padding:16px;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(40,58,47,.55),rgba(17,26,21,.9) 60%);box-shadow:0 30px 60px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.c-tarj[hidden]{display:none}
+.c-tarj.entra{animation:aparece-c .55s var(--ease)}
+@keyframes aparece-c{from{opacity:0;transform:translateY(16px) scale(.985)}}
+.c-foto{border-radius:14px;overflow:hidden;aspect-ratio:16/10;margin-bottom:22px}
+.c-foto img,.c-f1 img,.c-f2 img,.l-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.c-tarj:hover img{transform:scale(1.04)}
+.c-sede{font:500 10.5px/1 var(--fb);letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
+.c-tarj h3{font:500 22px/1.1 var(--fb);letter-spacing:-.01em;color:var(--acc)}
+.c-desc{margin-top:12px;color:#d3d9cb;font-size:14.5px;max-width:520px}
+.c-chips{display:flex;gap:6px;margin-top:16px}
+.c-chips li{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:500 11.5px/1 var(--fb);color:#c9d0c0}
+.c-chips li:first-child{color:var(--acc)}
+.c-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px}
+.c-pie-sola{border-top:1px solid var(--line);margin-top:22px}
+.c-precio{font:600 26px/1 var(--fb);letter-spacing:-.02em;color:#f3f5ea;white-space:nowrap}
+.c-precio small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
+.c-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:4px 2px 0}
+.c-fotos{display:grid;grid-template-columns:2.6fr 1fr;gap:10px;margin-top:20px;height:clamp(160px,22vw,260px)}
+.c-f1,.c-f2{border-radius:14px;overflow:hidden}
+.c-acc{display:flex;gap:8px;flex-wrap:wrap}
+.c-ancha .c-desc{padding:0 2px}
+@media(min-width:900px){
+  .canchas{padding-top:140px}
+  .c-rej{grid-template-columns:repeat(12,1fr);gap:22px}
+  .c-tarj{grid-column:span 4;padding:18px}
+  .c-ancha{grid-column:span 8}
+  .c-tarj[data-sede]:only-child{grid-column:span 12}
+}
+@media(max-width:699px){.c-fotos{grid-template-columns:1fr;height:auto}.c-f1{aspect-ratio:16/10}.c-f2{display:none}.c-filtros{width:auto;justify-content:center}}
+
+/* Tarifas */
+.tarifas{padding:110px 0 120px}
+.t-chips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 34px}
+.t-chips li{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font:500 12px/1 var(--fb);color:#d3d9cb}
+.t-rej{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.t-rej{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.t-rej{grid-template-columns:repeat(4,1fr)}}
+.t-tarj{display:flex;flex-direction:column;padding:24px 22px 20px;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(170deg,rgba(40,58,47,.5),rgba(17,26,21,.9) 55%);transition:transform .4s var(--ease),border-color .3s}
+.t-tarj:hover{transform:translateY(-6px);border-color:rgba(216,242,63,.3)}
+.t-tarj h3{font:500 22px/1.1 var(--fb);color:var(--acc)}
+.t-precio{margin:22px 0 26px;font:600 30px/1 var(--fb);letter-spacing:-.02em}
+.t-precio small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
+.t-lista{display:grid;gap:11px;margin-bottom:26px;font-size:13.5px;color:#d3d9cb}
+.t-lista li{display:flex;align-items:center;gap:10px}
+.t-lista li::before{content:"";width:15px;height:15px;border-radius:50%;border:1.5px solid var(--acc);flex:none;
+  background:linear-gradient(var(--acc),var(--acc)) center/6px 6px no-repeat;background:radial-gradient(circle,var(--acc) 0 3px,transparent 3.5px)}
+.t-lista li.no{color:#6f786b;text-decoration:line-through}
+.t-lista li.no::before{border-color:#4d5649;background:none}
+.t-btn{display:flex;align-items:center;justify-content:space-between;margin-top:auto;min-height:44px;padding:5px 6px 5px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:500 13px/1 var(--fb);cursor:pointer;transition:background .25s}
+.t-btn .ci{background:var(--acc);color:#111a15}
+.t-btn:hover{background:rgba(255,255,255,.09)}
+
+/* Franja negra con la raqueta */
+.noche{position:relative;background:#000;padding:110px 0 0;overflow:hidden}
+.n-rej{display:grid;gap:30px;align-items:center}
+.n-txt{padding-bottom:40px;max-width:620px}
+.n-txt h2{font-size:clamp(38px,4.4vw,60px);color:#e9f7b0}
+.n-txt h2 .mano{font-size:1.35em}
+.n-txt p{margin:20px 0 30px;color:#cfd5c7;font-size:15px;max-width:520px}
+.n-txt .h-btns{justify-content:flex-start}
+.n-raqueta{justify-self:center;width:min(440px,80vw);margin-bottom:-4px;mix-blend-mode:lighten;
+  -webkit-mask:radial-gradient(ellipse 60% 62% at 55% 45%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 60% 62% at 55% 45%,#000 55%,transparent 100%)}
+.n-raqueta img{width:100%;transform:rotate(-8deg) scale(1.1);transform-origin:50% 60%;filter:brightness(.92) contrast(1.35) saturate(1.1)}
+@media(min-width:900px){.n-rej{grid-template-columns:1.3fr 1fr}.noche{padding-top:90px}.n-txt{padding-bottom:90px}.n-raqueta{justify-self:end}}
+
+/* Reserva (claro, como la página de reservas) */
+.libro{position:relative;padding:110px 0 110px;background:radial-gradient(ellipse 50% 260px at 45% 0,rgba(216,242,63,.25),transparent 70%),var(--claro);color:var(--tinta)}
+.l-rej{display:grid;gap:30px;align-items:start}
+@media(min-width:1000px){.l-rej{grid-template-columns:minmax(300px,420px) 1fr;gap:40px}}
+.l-eti{font:600 11px/1 var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--verde);margin-bottom:16px}
+.l-izq h2{font-size:clamp(44px,4.6vw,64px);color:#111a15}
+.l-izq h2 .mano{color:#7fae2a;font-size:1.15em}
+.l-p{margin:16px 0 24px;color:#4f5a50;font-size:15px}
+.l-foto{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#0f1714}
+.l-img{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.l-img.on{opacity:1}
+.l-num{position:absolute;left:14px;bottom:8px;font:700 64px/1 var(--fb);letter-spacing:-.04em;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+.l-resumen{margin-top:14px;padding:18px 18px 16px;background:#fff;border-radius:18px;border:1px solid #e2e7dd}
+.l-r-cab{display:flex;justify-content:space-between;font:600 10.5px/1 var(--fb);letter-spacing:.18em;text-transform:uppercase;color:#6c776c;margin-bottom:10px}
+.l-resumen dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #eef1ea;font-size:13.5px}
+.l-resumen dt{color:#6c776c}
+.l-resumen dd{font-weight:500;text-align:right}
+.l-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;border-top:1px solid #dfe5da;font:600 10.5px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:#6c776c}
+.l-total b{font:700 26px/1 var(--fb);letter-spacing:-.02em;color:var(--verde);text-transform:none}
+.libro .reserva-caja{max-width:none;border-radius:22px;padding:26px 22px 26px;box-shadow:0 40px 80px -50px rgba(17,26,21,.35);--acc:#1d5a33}
+@media(min-width:760px){.libro .reserva-caja{padding:32px 34px}}
+.libro .pasos{gap:8px;margin-bottom:34px;counter-reset:paso}
+.libro .pasos li{height:2px;background:#e2e7dd;position:relative}
+.libro .pasos li.hecho{background:var(--verde)}
+.libro .pasos li::after{position:absolute;left:0;top:10px;font:600 10px/1 var(--fb);letter-spacing:.14em;color:#98a296}
+.libro .pasos li.hecho::after{color:#111a15}
+.libro .pasos li:nth-child(1)::after{content:"CANCHA"}
+.libro .pasos li:nth-child(2)::after{content:"DÍA"}
+.libro .pasos li:nth-child(3)::after{content:"HORA"}
+.libro .pasos li:nth-child(4)::after{content:"DATOS"}
+.libro .pasos li:nth-child(5)::after{content:"LISTO"}
+.libro .paso-titulo h3{font:400 30px/1.1 var(--ft);color:#111a15}
+.libro .paso-titulo span{font:600 10.5px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:#6c776c}
+.libro .opcion{border-radius:14px;min-height:66px;background:#fafbf8}
+.libro .opcion[aria-pressed="true"]{background:#eef5e9}
+.libro .dia,.libro .hora{border-radius:12px;background:#fafbf8}
+.libro .dia[aria-pressed="true"],.libro .hora[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.libro .btn{border-radius:999px}
+.libro .btn-ink{background:var(--verde);color:#fff}
+.libro .campo input{border-radius:12px;background:#f6f8f3}
+.l-mas{display:grid;gap:30px;margin-top:70px;padding-top:50px;border-top:1px solid #dfe5da}
+@media(min-width:1000px){.l-mas{grid-template-columns:1.3fr 1fr;gap:60px}}
+.l-mas h3{font:400 32px/1.1 var(--ft);color:#111a15;margin-bottom:10px}
+.l-as>p{color:#4f5a50;margin-bottom:20px;max-width:520px}
+.l-as .asistente{max-width:none;border-radius:20px}
+.as-reservar{background:var(--verde);color:#fff}
+.l-hor .horario{width:100%;margin-top:14px;font-size:14.5px}
+.l-hor .horario td{padding:9px 0;border-bottom:1px solid #e2e7dd}
+.l-hor .horario td:last-child{text-align:right}
+.l-hor .dueno-fila{margin-top:20px}
+.l-hor .btn-dueno{color:var(--verde)}
+
+/* Pie verde con el nombre gigante */
+.pie{background:#141d18;border-top:1px solid var(--line);padding:70px 0 26px;overflow:hidden;color:#cfd5c7}
+.pie-cols{display:grid;gap:30px;grid-template-columns:1fr 1fr;font-size:14px}
+.pie-cols h3{font:600 11px/1 var(--fb);letter-spacing:.2em;text-transform:uppercase;color:#7d8778;margin-bottom:16px}
+.pie-club h3{color:var(--acc)}
+.pie-cols p{margin-bottom:6px}
+.pie-cols ul{display:grid;gap:8px}
+.pie-cols a{text-decoration:none}
+.pie-cols a:hover{color:var(--acc)}
+.pie-nota{grid-column:1/-1;font-size:12.5px;color:#8d9788}
+@media(min-width:900px){.pie-cols{grid-template-columns:2fr 1fr 1fr 1.4fr}.pie-club{}.pie-nota{grid-column:auto;text-align:right}}
+.pie-gig{margin:50px 0 30px;font:700 200px/.8 "Oswald",Impact,sans-serif;letter-spacing:-.01em;text-align:center;color:#1c2821;white-space:nowrap;user-select:none}
+.pie-fin{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#7d8778}
+
+/* Botón fijo del celular en este estilo */
+.fijo .btn-acc{background:var(--acc);color:#111a15}
+@media(prefers-reduced-motion:reduce){.h-baja{animation:none}}
+
+</style>
+</head>
+<body class="e-saque">
+<div class="cinta" role="note"><span><i class="c-largo">Ejemplo de web para club de tenis</i><i class="c-corto">Web de ejemplo</i> · <a href="../#su-negocio"><i class="c-largo">Ver otros negocios</i><i class="c-corto">Otros</i></a> · <a href="../estilos/"><i class="c-largo">Ver otros estilos</i><i class="c-corto">Estilos</i></a> · <button type="button" data-dueno>Lo que recibe el negocio</button></span></div>
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio" aria-label="Globo Club de Tenis">GLOBO</a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#canchas" class="activo">Canchas</a>
+    <a href="#tarifas">Tarifas</a>
+    <a class="ovalo" href="#reservar">Reservar cancha</a>
+  </nav>
+</header>
+<main id="inicio">
+<section class="heroe portada" id="heroe" data-prog>
+  <div class="h-pin">
+    <video class="h-video" id="h-video" muted playsinline preload="auto" poster="video/entrada-poster.jpg" aria-hidden="true"
+           data-grande="video/entrada.mp4" data-movil="video/entrada-movil.mp4"></video>
+    <div class="h-velo" aria-hidden="true"></div>
+    <div class="h-intro" id="h-intro">
+      <div class="h-rayos" aria-hidden="true"></div>
+      <h1 class="h-logo" aria-label="Globo Club de Tenis"><span class="h-l h-izq" aria-hidden="true">GL</span><img class="h-bola" src="video/pelota.webp" alt="" width="900" height="900"><span class="h-l h-der" aria-hidden="true">BO</span></h1>
+      <span class="h-baja" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+    </div>
+    <div class="h-txt h-izq-abajo" data-t="0"><p class="h-eti">01 — El golpe</p><p class="h-frase">Toda buena noche empieza con un golpe limpio.</p></div>
+    <div class="h-txt h-der-abajo" data-t="1"><p class="h-eti">02 — El peloteo</p><p class="h-frase">Canchas para peloteos largos y finales tarde.</p></div>
+    <div class="h-txt h-izq-abajo" data-t="2"><p class="h-eti">03 — La vista</p><p class="h-frase">Disponibilidad en vivo, hora por hora.</p></div>
+    <div class="h-txt h-fin" data-t="3">
+      <p class="h-caja">Globo Club de Tenis</p>
+      <h2>Su cancha lo <span class="mano">espera</span></h2>
+      <p class="h-p">Cuatro canchas en dos sedes. Escoja la superficie, mire la disponibilidad en vivo y reserve en un minuto.</p>
+      <div class="h-btns">
+        <a class="b-lima" href="#reservar">Reservar cancha <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
+        <a class="b-sombra" href="#canchas">Ver las canchas <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="canchas" id="canchas">
+  <div class="wrap">
+    <div class="c-cab">
+      <h2 data-rv>Escoja su <span class="mano">superficie</span></h2>
+      <p data-rv data-d="80">Todas las canchas de abajo están en el sistema de reservas. Filtre por sede y abra una cancha para ver sus horas libres.</p>
+    </div>
+    <div class="c-filtros" role="group" aria-label="Filtrar por sede" data-rv data-d="140">
+      <button type="button" aria-pressed="true" data-sede="">Todas las sedes</button>
+<button type="button" aria-pressed="false" data-sede="Pabellón cubierto">Pabellón cubierto</button><button type="button" aria-pressed="false" data-sede="Canchas del jardín">Canchas del jardín</button>    </div>
+    <div class="c-rej">
+      <article class="c-tarj" data-sede="Pabellón cubierto" data-rv data-d="0">
+        <figure class="c-foto"><img src="img/f1-900.webp" srcset="img/f1-900.webp 900w, img/f1-1600.webp 1600w" sizes="(min-width:1000px) 28vw, 90vw" width="900" height="991" alt="Cancha 1" loading="lazy" decoding="async" style="object-position:50% 60%"></figure>
+        <p class="c-sede">PABELLÓN CUBIERTO</p><h3>Cancha 1</h3>
+        <p class="c-desc">Cancha dura de torneo, bajo luces LED de estadio.</p>
+        <ul class="c-chips"><li>Bajo techo</li><li>Dura</li></ul>
+        <div class="c-pie c-pie-sola">
+          <p class="c-precio">$90.000 <small>/ hora</small></p>
+          <button type="button" class="b-lima b-chico" data-cancha="0">Reservar cancha <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+        </div>
+      </article>
+      <article class="c-tarj c-ancha" data-sede="Pabellón cubierto" data-rv data-d="100">
+        <div class="c-top">
+          <div><p class="c-sede">PABELLÓN CUBIERTO</p><h3>Cancha 2</h3></div>
+          <p class="c-precio">$110.000 <small>/ hora</small></p>
+        </div>
+        <p class="c-desc">Nuestra cancha central, con baranda para el público y red profesional.</p>
+        <div class="c-fotos">
+          <figure class="c-f1"><img src="img/f3-900.webp" srcset="img/f3-900.webp 900w, img/f3-1600.webp 1600w" sizes="(min-width:1000px) 40vw, 90vw" width="900" height="600" alt="Cancha 2" loading="lazy" decoding="async" style="object-position:60% 60%"></figure>
+          <figure class="c-f2"><img src="img/f4-900.webp" srcset="img/f4-900.webp 900w, img/f4-1600.webp 1600w" sizes="(min-width:1000px) 14vw, 40vw" width="900" height="1212" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"></figure>
+        </div>
+        <div class="c-pie">
+          <ul class="c-chips"><li>Bajo techo</li><li>Polvo de ladrillo</li></ul>
+          <div class="c-acc">
+            <button type="button" class="b-sombra b-chico" data-cancha="1" data-ver>Disponibilidad <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+            <button type="button" class="b-lima b-chico" data-cancha="1">Reservar cancha <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+          </div>
+        </div>
+      </article>
+      <article class="c-tarj c-ancha" data-sede="Canchas del jardín" data-rv data-d="0">
+        <div class="c-top">
+          <div><p class="c-sede">CANCHAS DEL JARDÍN</p><h3>Cancha 3</h3></div>
+          <p class="c-precio">$70.000 <small>/ hora</small></p>
+        </div>
+        <p class="c-desc">Al aire libre, con luces para jugar de noche.</p>
+        <div class="c-fotos">
+          <figure class="c-f1"><img src="img/f5-900.webp" srcset="img/f5-900.webp 900w, img/f5-1600.webp 1600w" sizes="(min-width:1000px) 40vw, 90vw" width="900" height="600" alt="Cancha 3" loading="lazy" decoding="async" style="object-position:50% 60%"></figure>
+          <figure class="c-f2"><img src="img/f6-900.webp" srcset="img/f6-900.webp 900w, img/f6-1600.webp 1600w" sizes="(min-width:1000px) 14vw, 40vw" width="900" height="562" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"></figure>
+        </div>
+        <div class="c-pie">
+          <ul class="c-chips"><li>Al aire libre</li><li>Dura</li></ul>
+          <div class="c-acc">
+            <button type="button" class="b-sombra b-chico" data-cancha="2" data-ver>Disponibilidad <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+            <button type="button" class="b-lima b-chico" data-cancha="2">Reservar cancha <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+          </div>
+        </div>
+      </article>
+      <article class="c-tarj" data-sede="Canchas del jardín" data-rv data-d="100">
+        <figure class="c-foto"><img src="img/f7-900.webp" srcset="img/f7-900.webp 900w, img/f7-1600.webp 1600w" sizes="(min-width:1000px) 28vw, 90vw" width="900" height="1125" alt="Cancha 4" loading="lazy" decoding="async" style="object-position:50% 55%"></figure>
+        <p class="c-sede">CANCHAS DEL JARDÍN</p><h3>Cancha 4</h3>
+        <p class="c-desc">Polvo de ladrillo, rastrillado todos los días.</p>
+        <ul class="c-chips"><li>Al aire libre</li><li>Polvo de ladrillo</li></ul>
+        <div class="c-pie c-pie-sola">
+          <p class="c-precio">$80.000 <small>/ hora</small></p>
+          <button type="button" class="b-lima b-chico" data-cancha="3">Reservar cancha <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="tarifas" id="tarifas">
+  <div class="wrap">
+    <div class="c-cab">
+      <h2 data-rv>Tarifas por <span class="mano">cancha</span></h2>
+      <p data-rv data-d="80">Precios por hora, directo del sistema de reservas. Se paga en el club, no en línea.</p>
+    </div>
+    <ul class="t-chips" data-rv data-d="140"><li>Turnos de una hora</li><li>Reserve hasta 30 días antes</li><li>Cancele hasta 24 horas antes</li></ul>
+    <div class="t-rej">
+      <article class="t-tarj" data-rv data-d="0">
+        <p class="c-sede">PABELLÓN CUBIERTO</p>
+        <h3>Cancha 1</h3>
+        <p class="t-precio">$90.000 <small>/ hora</small></p>
+        <ul class="t-lista">
+          <li>Bajo techo, llueva o no</li>
+          <li class="no">Al aire libre</li>
+          <li>Cancha dura</li>
+        </ul>
+        <button type="button" class="t-btn" data-cancha="0">Reservar <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+      </article>
+      <article class="t-tarj" data-rv data-d="80">
+        <p class="c-sede">PABELLÓN CUBIERTO</p>
+        <h3>Cancha 2</h3>
+        <p class="t-precio">$110.000 <small>/ hora</small></p>
+        <ul class="t-lista">
+          <li>Bajo techo, llueva o no</li>
+          <li class="no">Al aire libre</li>
+          <li>Polvo de ladrillo</li>
+        </ul>
+        <button type="button" class="t-btn" data-cancha="1">Reservar <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+      </article>
+      <article class="t-tarj" data-rv data-d="160">
+        <p class="c-sede">CANCHAS DEL JARDÍN</p>
+        <h3>Cancha 3</h3>
+        <p class="t-precio">$70.000 <small>/ hora</small></p>
+        <ul class="t-lista">
+          <li class="no">Bajo techo, llueva o no</li>
+          <li>Al aire libre</li>
+          <li>Cancha dura</li>
+        </ul>
+        <button type="button" class="t-btn" data-cancha="2">Reservar <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+      </article>
+      <article class="t-tarj" data-rv data-d="240">
+        <p class="c-sede">CANCHAS DEL JARDÍN</p>
+        <h3>Cancha 4</h3>
+        <p class="t-precio">$80.000 <small>/ hora</small></p>
+        <ul class="t-lista">
+          <li class="no">Bajo techo, llueva o no</li>
+          <li>Al aire libre</li>
+          <li>Polvo de ladrillo</li>
+        </ul>
+        <button type="button" class="t-btn" data-cancha="3">Reservar <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="noche" id="noche">
+  <div class="wrap n-rej">
+    <div class="n-txt">
+      <h2 data-rv>Encuentre su <span class="mano">cancha</span> esta noche</h2>
+      <p data-rv data-d="80">Disponibilidad en vivo, hora por hora. Escoja la cancha, el día y cuánto quiere jugar, y le confirmamos por WhatsApp.</p>
+      <div class="h-btns" data-rv data-d="140">
+        <a class="b-lima" href="#reservar">Reservar cancha <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
+        <a class="b-sombra" href="https://wa.me/573138484784?text=Hola%2C%20vi%20el%20ejemplo%20de%20web%20para%20club%20de%20tenis%20y%20quiero%20una%20para%20mi%20negocio" target="_blank" rel="noopener">Escribir por WhatsApp <i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
+      </div>
+    </div>
+    <figure class="n-raqueta" aria-hidden="true"><img src="img/f9-900.webp" srcset="img/f9-900.webp 900w, img/f9-1600.webp 1600w" sizes="(min-width:900px) 30vw, 70vw" width="900" height="1097" alt="" loading="lazy" decoding="async" style="object-position:40% 50%"></figure>
+  </div>
+</section>
+
+<section class="libro" id="reservar">
+  <div class="wrap">
+    <div class="l-rej">
+      <div class="l-izq">
+        <p class="l-eti">Reserva · disponibilidad en vivo</p>
+        <h2>Reserve <span class="mano">cancha.</span></h2>
+        <p class="l-p">Hora de Bogotá. No se cobra nada en línea: la cancha se paga en el club.</p>
+        <figure class="l-foto" id="l-foto">
+<div class="l-img on" data-i="0"><img src="img/f1-900.webp" srcset="img/f1-900.webp 900w, img/f1-1600.webp 1600w" sizes="(min-width:1000px) 30vw, 90vw" width="900" height="991" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"></div><div class="l-img" data-i="1"><img src="img/f3-900.webp" srcset="img/f3-900.webp 900w, img/f3-1600.webp 1600w" sizes="(min-width:1000px) 30vw, 90vw" width="900" height="600" alt="" loading="lazy" decoding="async" style="object-position:60% 60%"></div><div class="l-img" data-i="2"><img src="img/f5-900.webp" srcset="img/f5-900.webp 900w, img/f5-1600.webp 1600w" sizes="(min-width:1000px) 30vw, 90vw" width="900" height="600" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"></div><div class="l-img" data-i="3"><img src="img/f7-900.webp" srcset="img/f7-900.webp 900w, img/f7-1600.webp 1600w" sizes="(min-width:1000px) 30vw, 90vw" width="900" height="1125" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"></div>          <span class="l-num" id="l-num">01</span>
+        </figure>
+        <div class="l-resumen">
+          <p class="l-r-cab"><span>Su reserva</span><span id="l-paso">1/4</span></p>
+          <dl>
+            <div><dt>Sede</dt><dd id="l-sede">—</dd></div>
+            <div><dt>Cancha</dt><dd id="l-cancha">—</dd></div>
+            <div><dt>Día</dt><dd id="l-dia">—</dd></div>
+            <div><dt>Hora</dt><dd id="l-hora">1 hora</dd></div>
+          </dl>
+          <p class="l-total"><span>Valor de la cancha</span><b id="l-valor">—</b></p>
+        </div>
+      </div>
+      <div class="l-der"><div class="reserva-caja" id="reserva">
+  <ol class="pasos" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+  <div class="panel" data-paso="1">
+    <div class="paso-titulo"><h3>¿Qué cancha quiere?</h3><span>Paso 1 de 5</span></div>
+    <div class="opciones" id="lista-servicios"></div>
+  </div>
+  <div class="panel" data-paso="2" hidden>
+    <div class="paso-titulo"><h3>Escoja el día</h3><span>Paso 2 de 5</span></div>
+    <div id="calendario"></div>
+    <div class="nav-paso"><button class="btn btn-borde" type="button" data-atras>Atrás</button></div>
+  </div>
+  <div class="panel" data-paso="3" hidden>
+    <div class="paso-titulo"><h3>Escoja la hora</h3><span>Paso 3 de 5</span></div>
+    <p class="leyenda" id="hora-contexto" style="margin:0 0 12px"></p>
+    <div class="horas" id="horas"></div>
+    <p class="leyenda">Las horas tachadas ya están ocupadas.</p>
+    <div class="nav-paso"><button class="btn btn-borde" type="button" data-atras>Atrás</button></div>
+  </div>
+  <div class="panel" data-paso="4" hidden>
+    <div class="paso-titulo"><h3>Sus datos</h3><span>Paso 4 de 5</span></div>
+    <form id="form-datos" novalidate>
+      <label class="campo"><span>Nombre</span><input id="nombre" name="nombre" autocomplete="name" required placeholder="Ej.: Laura Gómez"></label>
+      <label class="campo"><span>Celular</span><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej.: 300 123 4567"></label>
+      <p class="error" id="error-datos" role="alert"></p>
+      <div class="nav-paso"><button class="btn btn-borde" type="button" data-atras>Atrás</button><button class="btn btn-ink" type="submit">Reservar cancha</button></div>
+    </form>
+  </div>
+  <div class="panel" data-paso="5" hidden>
+    <p class="ok"><i aria-hidden="true">✓</i>Cancha reservada</p>
+    <div class="resumen"><dl id="resumen"></dl></div>
+    <div class="wa-vista" aria-label="Vista previa del mensaje que recibiría el club">
+      <header>Globo · WhatsApp de reservas<small>Así le llegaría la reserva al club</small></header>
+      <div class="wa-chat"><div class="burbuja" id="wa-burbuja"></div></div>
+    </div>
+    <div class="wa-vista wa-cliente" aria-label="Vista previa del recordatorio que recibiría el cliente">
+      <header>Recordatorio al cliente<small>Le llega por WhatsApp el día antes</small></header>
+      <div class="wa-chat"><div class="burbuja" id="wa-recordatorio"></div></div>
+    </div>
+    <div class="acciones-fin">
+      <a class="btn btn-ink" id="btn-calendar" href="#" target="_blank" rel="noopener">Añadir a Google Calendar</a>
+      <a class="btn btn-wa" href="https://wa.me/573138484784?text=Hola%2C%20vi%20el%20ejemplo%20de%20web%20para%20club%20de%20tenis%20y%20quiero%20una%20para%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero una web así</a>
+      <button class="btn btn-borde" type="button" id="otra">Hacer otra reserva</button>
+    </div>
+    <p class="nota-demo">Esto es una demo: no se envió ningún mensaje ni se guardó la reserva.</p>
+  </div>
+</div>
+</div>
+    </div>
+    <div class="l-mas">
+      <div class="l-as">
+        <h3>¿No sabe qué cancha escoger?</h3>
+        <p>Pregúntele al asistente. Le recomienda una cancha con precio y se la deja lista para reservar.</p>
+        <div class="asistente" id="asistente">
+  <div class="as-cab"><span class="as-punto" aria-hidden="true"></span>Asistente de Globo<small>Responde al instante, también de noche</small></div>
+  <div class="as-chat" id="as-chat" aria-live="polite" data-lenis-prevent></div>
+  <div class="as-sugerencias">
+<button type="button" data-pregunta="Quiero jugar de noche">Quiero jugar de noche</button><button type="button" data-pregunta="Me gusta el polvo de ladrillo">Me gusta el polvo de ladrillo</button><button type="button" data-pregunta="Que sea bajo techo">Que sea bajo techo</button><button type="button" data-pregunta="¿Cuál es la más económica?">¿Cuál es la más económica?</button>  </div>
+  <form class="as-form" id="as-form">
+    <label class="sr" for="as-texto">Escriba su pregunta</label>
+    <input id="as-texto" autocomplete="off" placeholder="Ej.: quiero jugar de noche bajo techo">
+    <button class="btn" type="submit">Enviar</button>
+  </form>
+</div>
+<p class="nota-demo">Demo: aquí las respuestas salen de la lista de servicios. En la versión final responde una inteligencia artificial que conoce las canchas, precios y horas libres del club.</p>
+
+      </div>
+      <div class="l-hor">
+        <h3>Horario del club</h3>
+        <table class="horario">
+<tr data-dia="0"><td>Lunes</td><td>6:00 – 22:00</td></tr>
+<tr data-dia="1"><td>Martes</td><td>6:00 – 22:00</td></tr>
+<tr data-dia="2"><td>Miércoles</td><td>6:00 – 22:00</td></tr>
+<tr data-dia="3"><td>Jueves</td><td>6:00 – 22:00</td></tr>
+<tr data-dia="4"><td>Viernes</td><td>6:00 – 22:00</td></tr>
+<tr data-dia="5"><td>Sábado</td><td>7:00 – 20:00</td></tr>
+<tr data-dia="6"><td>Domingo</td><td>7:00 – 18:00</td></tr>
+</table>
+
+        <p class="dueno-fila"><button type="button" class="btn-dueno" data-dueno>Ver lo que recibe el club</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pie" id="visitenos">
+  <div class="wrap">
+    <div class="pie-cols">
+      <div class="pie-club"><h3>Visite el club</h3><p>Calle 147 con Carrera 19, Cedritos, Bogotá</p><p>Su WhatsApp aquí</p><p><a href="https://wa.me/573138484784?text=Hola%2C%20vi%20el%20ejemplo%20de%20web%20para%20club%20de%20tenis%20y%20quiero%20una%20para%20mi%20negocio" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Parque%20de%20Usaqu%C3%A9n%2C%20Bogot%C3%A1%2C%20Colombia" target="_blank" rel="noopener">Cómo llegar</a></p></div>
+      <div><h3>Juegue</h3><ul><li><a href="#reservar">Reservar cancha</a></li><li><a href="#canchas">Canchas</a></li><li><a href="#tarifas">Tarifas</a></li></ul></div>
+      <div><h3>Club</h3><ul><li><a href="#inicio">Inicio</a></li><li><a href="#reservar">Horario</a></li></ul></div>
+      <p class="pie-nota">Los precios son por cancha.<br>Se paga en el club, no en línea.</p>
+    </div>
+    <p class="pie-gig" aria-hidden="true" data-ajustar>GLOBO</p>
+    <div class="pie-fin"><p>© 2026 Globo Club de Tenis. Negocio de ejemplo creado por <a href="../">Salón Digital</a> para mostrar cómo quedaría su web. El nombre, las fotos, las opiniones y los precios son ilustrativos.</p><p>Club de tenis</p></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function c01(x) { return Math.max(0, Math.min(1, x)); }
+  function suave(x) { x = c01(x); return x * x * (3 - 2 * x); }
+
+  /* Barra: transparente sobre la portada, sólida al bajar */
+  var barra = $("barra");
+  function pintarBarra() { barra.classList.toggle("solida", window.scrollY > 40); }
+  window.addEventListener("scroll", pintarBarra, { passive: true }); pintarBarra();
+
+  /* Portada: logo con la pelota -> la pelota se acerca -> video que avanza y retrocede con el scroll */
+  var heroe = $("heroe"), video = $("h-video"), intro = $("h-intro"), textos = heroe.querySelectorAll(".h-txt");
+  var bola = heroe.querySelector(".h-bola"), izq = heroe.querySelector(".h-izq"), der = heroe.querySelector(".h-der"), rayos = heroe.querySelector(".h-rayos");
+  var movil = window.matchMedia("(max-width: 699px)").matches;
+  video.src = movil ? video.dataset.movil : video.dataset.grande;
+  var INTRO = 0.08;                                  // tramo del recorrido para el logo
+  var VENTANAS = [[0.3, 2.9], [3.8, 6.0], [7.4, 9.8], [12.4, 99]];   // segundos del video en que se ve cada texto
+  var actual = 0, buscando = 0, listo = false;
+  video.addEventListener("loadedmetadata", function () { listo = true; });
+  video.addEventListener("seeked", function () { buscando = 0; });
+  function despertar() { var r = video.play(); if (r && r.then) r.then(function () { video.pause(); }).catch(function () {}); window.removeEventListener("touchstart", despertar); }
+  window.addEventListener("touchstart", despertar, { passive: true });
+
+  function escena() {
+    var p = parseFloat(heroe.style.getPropertyValue("--p")) || 0;
+    var r = heroe.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      // 1. Logo: las letras se abren, la pelota crece hasta tapar la pantalla y deja ver el video
+      var a = suave(p / INTRO);
+      var escala = 1 + Math.pow(a, 2.2) * 9;
+      bola.style.transform = "scale(" + escala.toFixed(3) + ") rotate(" + (a * 160).toFixed(1) + "deg)";
+      bola.style.opacity = (1 - suave((a - 0.72) / 0.28)).toFixed(3);
+      izq.style.transform = "translateX(" + (-a * 70).toFixed(2) + "vw)";
+      der.style.transform = "translateX(" + (a * 70).toFixed(2) + "vw)";
+      izq.style.opacity = der.style.opacity = (1 - a * 1.4).toFixed(3);
+      rayos.style.opacity = (Math.sin(a * Math.PI) * 0.9).toFixed(3);
+      intro.style.visibility = a >= 0.999 ? "hidden" : "visible";
+      video.style.opacity = suave((a - 0.55) / 0.45).toFixed(3);
+      // 2. Video: avanza con el scroll
+      var t = 0;
+      if ((listo || video.readyState >= 1) && video.duration) {
+        var q = c01((p - INTRO) / (1 - INTRO));
+        var meta = Math.min(video.duration - 0.05, q * video.duration);
+        actual += (meta - actual) * 0.18;
+        var ahora = performance.now();
+        if ((!buscando || ahora - buscando > 300) && Math.abs(video.currentTime - actual) > 1 / 60) { buscando = ahora; video.currentTime = actual; }
+        t = actual;
+      }
+      // 3. Textos por escena (por segundos del video)
+      for (var i = 0; i < textos.length; i++) {
+        var w = VENTANAS[i], vis = p <= INTRO ? 0 : c01((t - w[0]) / 0.45) * c01((w[1] - t) / 0.45);
+        textos[i].style.opacity = vis.toFixed(3);
+        textos[i].style.transform = "translateY(" + ((1 - vis) * 28).toFixed(1) + "px)";
+        textos[i].style.visibility = vis < 0.02 ? "hidden" : "visible";
+      }
+      heroe.style.setProperty("--fin", c01((t - VENTANAS[3][0]) / 0.6).toFixed(3));
+    }
+    requestAnimationFrame(escena);
+  }
+  if (!quieto) requestAnimationFrame(escena); else { intro.style.display = "none"; video.style.opacity = 1; heroe.classList.add("quieto"); }
+
+  /* Canchas: filtro por sede */
+  var filtros = document.querySelectorAll(".c-filtros button"), tarjetas = document.querySelectorAll(".c-tarj");
+  filtros.forEach(function (b) {
+    b.addEventListener("click", function () {
+      filtros.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      tarjetas.forEach(function (t) {
+        var si = !b.dataset.sede || t.dataset.sede === b.dataset.sede;
+        t.hidden = !si;
+        if (si) { t.classList.remove("entra"); void t.offsetWidth; t.classList.add("entra"); }
+      });
+    });
+  });
+
+  /* Reservar desde cualquier tarjeta */
+  document.querySelectorAll("[data-cancha]").forEach(function (b) {
+    b.addEventListener("click", function () { if (window.elegirServicioDemo) window.elegirServicioDemo(Number(b.dataset.cancha)); });
+  });
+
+  /* Resumen de la reserva al lado del formulario */
+  var C = null, M = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], DS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  var SEDES = ["Pabell\u00f3n cubierto", "Pabell\u00f3n cubierto", "Canchas del jard\u00edn", "Canchas del jard\u00edn"], SUP = ["Dura", "Polvo de ladrillo", "Dura", "Polvo de ladrillo"];
+  function hh(m) { return Math.floor(m / 60) + ":" + (m % 60 < 10 ? "0" : "") + (m % 60); }
+  document.addEventListener("reservademo", function (e) {
+    var s = e.detail, i = s.servicio;
+    if (!C) C = JSON.parse($("datos").textContent).servicios;
+    $("l-paso").textContent = Math.min(s.paso, 4) + "/4";
+    document.querySelectorAll(".l-img").forEach(function (im) { im.classList.toggle("on", Number(im.dataset.i) === (i == null ? 0 : i)); });
+    $("l-num").textContent = (i == null ? 1 : i + 1) < 10 ? "0" + ((i == null ? 0 : i) + 1) : String(i + 1);
+    $("l-sede").textContent = i == null ? "—" : SEDES[i];
+    $("l-cancha").textContent = i == null ? "—" : C[i].nombre + " · " + SUP[i];
+    $("l-dia").textContent = s.fecha ? DS[s.fecha.getDay()] + " " + s.fecha.getDate() + " " + M[s.fecha.getMonth()] : "—";
+    $("l-hora").textContent = s.hora != null ? hh(s.hora) + " – " + hh(s.hora + 60) : "1 hora";
+    $("l-valor").textContent = i == null ? "—" : C[i].precio_txt;
+  });
+
+  heroe.classList.add("entra");
+})();
+</script>
+<div class="fijo" id="fijo">
+  <a class="btn btn-acc" href="#reservar">Reservar cancha</a>
+  <a class="btn btn-wa" href="https://wa.me/573138484784?text=Hola%2C%20vi%20el%20ejemplo%20de%20web%20para%20club%20de%20tenis%20y%20quiero%20una%20para%20mi%20negocio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+</div>
+<dialog class="dueno" id="dueno" aria-labelledby="dueno-tit" data-lenis-prevent>
+  <div class="dueno-cab"><p id="dueno-tit">Lo que recibe el club</p><button type="button" class="dueno-x" data-cerrar aria-label="Cerrar">×</button></div>
+  <div class="dueno-cuerpo">
+    <ul class="dueno-lista">
+      <li><b>Cada reserva, al WhatsApp</b>Le llega al momento, con el nombre, el celular y lo que pidió.</li>
+      <li><b>La agenda del día a las 7:00</b>Un resumen con todo lo que tiene ese día.</li>
+      <li><b>Recordatorio al cliente</b>El día antes le escribimos para que no se le olvide.</li>
+    </ul>
+    <div class="wa-vista">
+  <header>Reservas Globo<small>Resumen automático · 7:00</small></header>
+  <div class="wa-chat"><div class="burbuja" id="resumen-salon"></div></div>
+</div>
+
+    <p class="dueno-nota">Haga una reserva de prueba en la página y aquí verá cómo queda.</p>
+  </div>
+</dialog>
+<script>
+/* Ventana "lo que recibe el negocio" */
+(function () {
+  var d = document.getElementById("dueno"); if (!d) return;
+  document.querySelectorAll("[data-dueno]").forEach(function (b) { b.addEventListener("click", function () { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }); });
+  d.querySelector("[data-cerrar]").addEventListener("click", function () { d.close ? d.close() : d.removeAttribute("open"); });
+  d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+})();
+/* "Hoy": abierto o cuándo abre */
+(function () {
+  var dias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+  var filas = document.querySelectorAll(".horario tr[data-dia]"); if (!filas.length) return;
+  var h = [].map.call(filas, function (f) { return f.classList.contains("cerrado") ? null : f.lastElementChild.textContent.trim(); });
+  var hoy = (new Date().getDay() + 6) % 7, txt;
+  if (h[hoy]) txt = "Abierto hoy, " + h[hoy].replace(" – ", " a ");
+  else for (var k = 1; k < 7; k++) { var j = (hoy + k) % 7; if (h[j]) { txt = "Cerrado hoy · Abrimos " + (k === 1 ? "mañana" : "el " + dias[j]) + " a las " + h[j].split(" – ")[0]; break; } }
+  document.querySelectorAll("[data-hoy]").forEach(function (e) { if (txt) e.textContent = txt; });
+})();
+</script>
+<script type="application/json" id="datos">{"slug": "ejemplo-tenis", "nombre": "Globo Club de Tenis", "nombre_corto": "Globo", "direccion": "Calle 147 con Carrera 19", "barrio": "Cedritos", "servicios": [{"nombre": "Cancha 1", "precio": 90000, "minutos": 60, "precio_txt": "$90.000", "duracion_txt": "Cancha dura de torneo, bajo luces LED de estadio.", "grupo": "", "desc": "Cancha dura de torneo, bajo luces LED de estadio.", "dur": "1 h", "it": ""}, {"nombre": "Cancha 2", "precio": 110000, "minutos": 60, "precio_txt": "$110.000", "duracion_txt": "Nuestra cancha central, con baranda para el público y red profesional.", "grupo": "", "desc": "Nuestra cancha central, con baranda para el público y red profesional.", "dur": "1 h", "it": ""}, {"nombre": "Cancha 3", "precio": 70000, "minutos": 60, "precio_txt": "$70.000", "duracion_txt": "Al aire libre, con luces para jugar de noche.", "grupo": "", "desc": "Al aire libre, con luces para jugar de noche.", "dur": "1 h", "it": ""}, {"nombre": "Cancha 4", "precio": 80000, "minutos": 60, "precio_txt": "$80.000", "duracion_txt": "Polvo de ladrillo, rastrillado todos los días.", "grupo": "", "desc": "Polvo de ladrillo, rastrillado todos los días.", "dur": "1 h", "it": ""}], "horario": [[420, 1080], [360, 1320], [360, 1320], [360, 1320], [360, 1320], [360, 1320], [420, 1200]], "carta": [{"nombre": "Cancha 1", "precio": 90000, "minutos": 60, "precio_txt": "$90.000", "duracion_txt": "Cancha dura de torneo, bajo luces LED de estadio.", "grupo": "", "desc": "Cancha dura de torneo, bajo luces LED de estadio.", "dur": "1 h", "it": ""}, {"nombre": "Cancha 2", "precio": 110000, "minutos": 60, "precio_txt": "$110.000", "duracion_txt": "Nuestra cancha central, con baranda para el público y red profesional.", "grupo": "", "desc": "Nuestra cancha central, con baranda para el público y red profesional.", "dur": "1 h", "it": ""}, {"nombre": "Cancha 3", "precio": 70000, "minutos": 60, "precio_txt": "$70.000", "duracion_txt": "Al aire libre, con luces para jugar de noche.", "grupo": "", "desc": "Al aire libre, con luces para jugar de noche.", "dur": "1 h", "it": ""}, {"nombre": "Cancha 4", "precio": 80000, "minutos": 60, "precio_txt": "$80.000", "duracion_txt": "Polvo de ladrillo, rastrillado todos los días.", "grupo": "", "desc": "Polvo de ladrillo, rastrillado todos los días.", "dur": "1 h", "it": ""}], "modo": "citas", "grupo": "tenis", "v": {"lugar": "el club", "del_lugar": "del club", "al_lugar": "al club", "Lugar": "El club", "cita": "reserva", "citas": "reservas", "btn": "Reservar cancha", "item": "Cancha", "carta_etq": "Canchas", "carta_tit": "^Nuestras ^canchas", "cifra_items": "Canchas con precio", "as_cuerpo": "Cuéntenos cómo juega o qué busca y le recomendamos una cancha, con precio.", "as_placeholder": "Ej.: quiero jugar de noche bajo techo", "as_hola": "Cuénteme cómo le gusta jugar o a qué hora, y le recomiendo una cancha con precio.", "res_etq": "Reserve su cancha", "res_tit": "^Reserve ^cancha", "res_cuerpo": "Escoja la cancha, el día y la hora. Le confirmamos por WhatsApp.", "paso1": "¿Qué cancha quiere?", "confirmar": "Reservar cancha", "ok": "Cancha reservada", "galeria_tit": "^El ^club", "nota_as": "En la versión final responde una inteligencia artificial que conoce las canchas, precios y horas libres del club.", "btn_corto": "Reservar"}}</script>
+<script src="../assets/v3/lenis.min.js" defer></script>
+<script>(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("datos").textContent);
+  var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var DIAS_C = ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  var MESES_L = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  var PASO_MIN = 30;
+  var V = D.v || { cita: "cita", citas: "citas", item: "Servicio" };
+  var MESA = D.modo === "mesa";
+
+  var estado = { paso: 1, servicio: null, fecha: null, hora: null, nombre: "", telefono: "" };
+  var raiz = document.getElementById("reserva");
+  var paneles = raiz.querySelectorAll(".panel");
+  var barras = raiz.querySelectorAll(".pasos li");
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function hhmm(min) { return Math.floor(min / 60) + ":" + pad(min % 60); }
+  function fechaCorta(f) { return DIAS[f.getDay()] + " " + f.getDate() + " " + MESES[f.getMonth()]; }
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  // Generador pseudoaleatorio estable por día, para que los huecos "ocupados" no cambien al volver atrás.
+  function semilla(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000) / 1000; };
+  }
+
+  function irA(n) {
+    estado.paso = n;
+    setTimeout(function () { document.dispatchEvent(new CustomEvent("reservademo", { detail: estado })); }, 0);
+    paneles.forEach(function (p) { p.hidden = Number(p.dataset.paso) !== n; });
+    barras.forEach(function (b, i) { b.className = i < n ? "hecho" : ""; });
+    var r = raiz.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * 0.5) raiz.scrollIntoView({ block: "start" });
+    var foco = raiz.querySelector('.panel[data-paso="' + n + '"] h3, .panel[data-paso="' + n + '"] .ok');
+    if (foco) { foco.setAttribute("tabindex", "-1"); foco.focus({ preventScroll: true }); }
+  }
+
+  // Paso 1: servicios
+  function pintarServicios() {
+    var cont = $("lista-servicios");
+    cont.innerHTML = "";
+    D.servicios.forEach(function (s, i) {
+      var b = el("button", { type: "button", "class": "opcion", "aria-pressed": String(estado.servicio === i) },
+        "<span><b>" + s.nombre + "</b><small>" + (MESA ? "Hasta " + s.duracion_txt : s.duracion_txt) + "</small></span><span class=\"precio\">" + s.precio_txt + "</span>");
+      b.addEventListener("click", function () { elegirServicio(i); });
+      cont.appendChild(b);
+    });
+  }
+  function elegirServicio(i) {
+    estado.servicio = i; estado.hora = null;
+    pintarServicios();
+    pintarCalendario();
+    irA(2);
+  }
+
+  // Paso 2: calendario de las próximas 2 semanas
+  function hoy0() { var h = new Date(); h.setHours(0, 0, 0, 0); return h; }
+  function pintarCalendario() {
+    var cont = $("calendario");
+    cont.innerHTML = "";
+    var inicio = hoy0();
+    var fin = new Date(inicio); fin.setDate(fin.getDate() + 13);
+    var mesTxt = MESES_L[inicio.getMonth()] + (fin.getMonth() !== inicio.getMonth() ? " – " + MESES_L[fin.getMonth()] : "") + " " + fin.getFullYear();
+    cont.appendChild(el("p", { "class": "mes" }, mesTxt));
+    var grid = el("div", { "class": "dias", role: "group", "aria-label": "Días disponibles" });
+    // Cabecera lunes a domingo
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) { grid.appendChild(el("span", { "class": "cab", "aria-hidden": "true" }, DIAS_C[d])); });
+    var offset = (inicio.getDay() + 6) % 7;
+    for (var v = 0; v < offset; v++) grid.appendChild(el("span", { "class": "dia vacio", "aria-hidden": "true" }));
+    for (var i = 0; i < 14; i++) {
+      var f = new Date(inicio); f.setDate(inicio.getDate() + i);
+      var horario = D.horario[f.getDay()];
+      var libres = horario ? huecos(f).filter(function (h) { return !h.ocupado; }).length : 0;
+      var sel = estado.fecha && f.getTime() === estado.fecha.getTime();
+      var b = el("button", {
+        type: "button", "class": "dia", "aria-pressed": String(!!sel),
+        "aria-label": fechaCorta(f) + (horario ? (libres ? "" : ", sin horas libres") : ", cerrado")
+      }, f.getDate() + "<small>" + (i === 0 ? "hoy" : MESES[f.getMonth()]) + "</small>");
+      if (!horario || !libres) b.disabled = true;
+      (function (fecha) { b.addEventListener("click", function () { elegirFecha(fecha); }); })(f);
+      grid.appendChild(b);
+    }
+    cont.appendChild(grid);
+  }
+  function elegirFecha(f) {
+    estado.fecha = f; estado.hora = null;
+    pintarCalendario();
+    pintarHoras();
+    irA(3);
+  }
+
+  // Paso 3: horas según la duración del servicio
+  function huecos(f) {
+    var h = D.horario[f.getDay()];
+    if (!h) return [];
+    var dur = D.servicios[estado.servicio == null ? 0 : estado.servicio].minutos;
+    var rnd = semilla(D.slug + f.toDateString());
+    var ahora = new Date();
+    var esHoy = f.toDateString() === ahora.toDateString();
+    var minAhora = ahora.getHours() * 60 + ahora.getMinutes() + 60;
+    var lista = [];
+    for (var m = h[0]; m + dur <= h[1]; m += PASO_MIN) {
+      var ocupado = rnd() < 0.32;
+      if (esHoy && m < minAhora) ocupado = true;
+      lista.push({ min: m, ocupado: ocupado });
+    }
+    return lista;
+  }
+  function pintarHoras() {
+    var cont = $("horas");
+    cont.innerHTML = "";
+    var s = D.servicios[estado.servicio];
+    $("hora-contexto").textContent = s.nombre + (MESA ? "" : " · " + s.duracion_txt) + " · " + fechaCorta(estado.fecha);
+    huecos(estado.fecha).forEach(function (h) {
+      var b = el("button", { type: "button", "class": "hora", "aria-pressed": String(estado.hora === h.min) }, hhmm(h.min));
+      if (h.ocupado) { b.disabled = true; b.setAttribute("aria-label", hhmm(h.min) + ", ocupada"); }
+      b.addEventListener("click", function () { estado.hora = h.min; pintarHoras(); irA(4); setTimeout(function () { $("nombre").focus(); }, 50); });
+      cont.appendChild(b);
+    });
+  }
+
+  // Paso 4: datos
+  $("form-datos").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nombre = $("nombre").value.trim();
+    var tel = $("telefono").value.replace(/[^\d+]/g, "");
+    var err = "";
+    if (nombre.length < 2) err = "Escriba su nombre.";
+    else if (tel.replace(/\D/g, "").length < 7) err = "Escriba un celular válido.";
+    $("error-datos").textContent = err;
+    if (err) return;
+    estado.nombre = nombre; estado.telefono = $("telefono").value.trim();
+    pintarConfirmacion();
+    irA(5);
+  });
+
+  // Paso 5: confirmación
+  function pintarConfirmacion() {
+    var s = D.servicios[estado.servicio];
+    var f = estado.fecha;
+    var filas = [[V.item, s.nombre], ["Día", fechaCorta(f)], ["Hora", MESA ? hhmm(estado.hora) : hhmm(estado.hora) + " (" + s.duracion_txt + ")"]];
+    if (s.precio_txt) filas.push(["Precio", s.precio_txt]);
+    filas = filas.concat([["Nombre", estado.nombre], ["Celular", estado.telefono], ["Lugar", D.direccion + ", " + D.barrio]]);
+    var dl = $("resumen"); dl.innerHTML = "";
+    filas.forEach(function (r) { dl.appendChild(el("dt", {}, r[0])); var dd = el("dd"); dd.textContent = r[1]; dl.appendChild(dd); });
+
+    var ahora = new Date();
+    var msg = "Nueva " + V.cita + ": " + s.nombre + ", " + fechaCorta(f) + ", " + hhmm(estado.hora) + ", " + estado.nombre + ", " + estado.telefono;
+    var b = $("wa-burbuja");
+    b.textContent = msg;
+    b.appendChild(el("time", {}, ahora.getHours() + ":" + pad(ahora.getMinutes())));
+
+    var ini = new Date(f); ini.setMinutes(estado.hora);
+    var fin = new Date(ini.getTime() + s.minutos * 60000);
+    function gc(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00"; }
+    var url = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(s.nombre + " en " + D.nombre_corto) +
+      "&dates=" + gc(ini) + "/" + gc(fin) +
+      "&ctz=America/Bogota" +
+      "&details=" + encodeURIComponent((MESA ? "Mesa reservada" : "Cita reservada") + " desde la web de " + D.nombre + ".") +
+      "&location=" + encodeURIComponent(D.direccion + ", " + D.barrio + ", Bogotá");
+    $("btn-calendar").href = url;
+
+    var antes = new Date(f); antes.setDate(antes.getDate() - 1);
+    var esHoy = f.getTime() === hoy0().getTime();
+    var rec = $("wa-recordatorio");
+    if (rec) {
+      rec.textContent = "Hola " + estado.nombre.split(" ")[0] + ", le recordamos su " + V.cita + " " + (esHoy ? "de hoy " : "mañana ") + fechaCorta(f) + " a las " + hhmm(estado.hora) +
+        " en " + D.nombre_corto + " (" + s.nombre + "), " + D.direccion + ".\nResponda 1 para confirmar o 2 si necesita cambiarla.";
+      rec.appendChild(el("time", {}, esHoy ? "Se envía 2 horas antes" : "Se envía el " + fechaCorta(antes) + ", 10:00"));
+    }
+  }
+
+  raiz.addEventListener("click", function (e) {
+    if (e.target.closest("[data-atras]")) irA(Math.max(1, estado.paso - 1));
+  });
+  $("otra").addEventListener("click", function () {
+    estado = { paso: 1, servicio: null, fecha: null, hora: null, nombre: "", telefono: "" };
+    $("form-datos").reset();
+    pintarServicios();
+    irA(1);
+  });
+  function elegirDesdeFuera(i) {
+    estado.fecha = null;
+    if (i < 0) { irA(1); $("reservar").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    elegirServicio(i);
+    $("reservar").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  window.elegirServicioDemo = elegirDesdeFuera;
+  document.querySelectorAll("#servicios [data-elegir]").forEach(function (b) {
+    b.addEventListener("click", function () { elegirDesdeFuera(Number(b.dataset.elegir)); });
+  });
+
+  // Resumen diario que recibe el salón por WhatsApp (citas inventadas a partir de los huecos ocupados)
+  function pintarResumenSalon() {
+    var cont = $("resumen-salon");
+    if (!cont) return;
+    var f = hoy0();
+    do { f.setDate(f.getDate() + 1); } while (!D.horario[f.getDay()]);
+    var guardado = estado.servicio; estado.servicio = 0;
+    var ocupados = huecos(f).filter(function (h) { return h.ocupado; });
+    estado.servicio = guardado;
+    var rnd = semilla(D.slug + "resumen");
+    var NOMBRES = D.grupo === "barberia" ? ["Andrés G.", "Felipe R.", "Santiago M.", "Juan P.", "Camilo T.", "Daniel S.", "Nicolás C.", "Mateo V."]
+      : D.grupo === "veterinaria" ? ["Luna (Laura G.)", "Max (Felipe R.)", "Simón (Camila M.)", "Kira (Andrea P.)", "Toby (Juan T.)", "Mía (Daniela S.)", "Rocco (Natalia C.)", "Nala (Paola V.)"]
+      : D.grupo === "restaurante" ? ["Laura G.", "Felipe R.", "Camila M.", "Andrés P.", "Juliana T.", "Daniel S.", "Natalia C.", "Juan V."]
+      : ["Laura G.", "Camila R.", "Valentina M.", "Andrea P.", "Juliana T.", "Daniela S.", "Natalia C.", "Paola V."];
+    var citas = [], ultimo = -999, total = 0;
+    ocupados.forEach(function (h) {
+      if (citas.length >= 6 || h.min - ultimo < 60) return;
+      var s = D.servicios[Math.floor(rnd() * D.servicios.length)];
+      citas.push(hhmm(h.min) + "  " + s.nombre + " · " + NOMBRES[citas.length]);
+      total += s.precio; ultimo = h.min;
+    });
+    var txt = "Buenos días. Sus " + V.citas + " de hoy, " + fechaCorta(f) + " (" + citas.length + "):\n" + citas.join("\n") +
+      (total ? "\n\nIngreso estimado: $" + total.toLocaleString("es-CO") : "") + "\n" + (citas.length - 1) + (citas.length === 2 ? " confirmada" : " confirmadas") + " por el cliente, 1 pendiente.";
+    cont.textContent = txt;
+    cont.appendChild(el("time", {}, "7:00"));
+  }
+  pintarResumenSalon();
+
+  pintarServicios();
+
+  // Barra superior sólida y botón fijo inferior
+  var barra = $("barra"), fijo = $("fijo"), portada = document.querySelector(".portada"), bloque = $("reservar");
+  var enPortada = true, enReserva = false, enAsistente = false, asis = $("asistente");
+  function actualizar() {
+    barra.classList.toggle("solida", !enPortada);
+    fijo.classList.toggle("visible", !enPortada && !enReserva && !enAsistente);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { enPortada = es[0].intersectionRatio > 0.25; actualizar(); }, { threshold: [0, 0.25, 0.5] }).observe(portada);
+    new IntersectionObserver(function (es) { enReserva = es[0].isIntersecting; actualizar(); }, { threshold: 0 }).observe(bloque);
+    if (asis) new IntersectionObserver(function (es) { enAsistente = es[0].isIntersecting; actualizar(); }, { threshold: 0 }).observe(asis);
+  }
+})();
+
+/* Asistente de demo: recomienda servicios del salón según lo que escribe el cliente.
+   En la demo funciona con reglas sobre la lista de servicios (sin servidor ni coste).
+   En la versión contratada, la misma caja habla con una IA que conoce los servicios y precios. */
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("datos").textContent);
+  var caja = document.getElementById("asistente");
+  if (!caja) return;
+  var chat = document.getElementById("as-chat");
+  var form = document.getElementById("as-form");
+  var input = document.getElementById("as-texto");
+
+  function norm(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  // Intenciones: palabras del cliente -> palabras de los servicios
+  var REGLAS = [
+    { id: "evento", si: /(boda|matrimonio|novia|evento|fiesta|grado|quince|15 anos|cumple|cena|coctel|bautizo|primera comunion|sesion de fotos)/,
+      busca: [/peinad/, /maquill/, /cepillad/, /gloss|matiz/, /manicur/, /ceja|pestan/, /hidrat/],
+      intro: "Para un evento le recomendamos venir el mismo día o el anterior. Esto es lo que más se pide:" },
+    { id: "color", si: /(color|tint|mecha|rubi|aclar|balayage|babylight|canas|reflej|cambio de look|oscurec)/,
+      busca: [/diagnost/, /balayage|babylight|mecha/, /tint|color/, /raiz/, /gloss|matiz/],
+      intro: "Para color lo mejor es empezar por ver su cabello. Le sugerimos:" },
+    { id: "danado", si: /(danad|dano|reseco|quebrad|frizz|esponj|cuidar|tratamient|caida|maltrat|keratin|liso)/,
+      busca: [/hidrat|tratamient/, /keratin/, /gloss|matiz/, /cepillad/],
+      intro: "Para recuperar el cabello, estos servicios son los indicados:" },
+    { id: "unas", si: /(\bunas\b|manicur|pedicur|\bpies\b|\bmanos\b|semiperm|\bgel\b)/,
+      busca: [/manicur|pedicur/], intro: "Para manos y pies tenemos:" },
+    { id: "cara", si: /(ceja|pestan|cara|facial|piel|maquill)/,
+      busca: [/ceja/, /pestan/, /facial/, /maquill/], intro: "Para el rostro le recomendamos:" },
+    { id: "corte", si: /(cort|barba|puntas|despunt|rapad|nino|hombre|caballero)/,
+      busca: [/cort/, /barba|afeit/], intro: "Para corte tenemos:" },
+    { id: "rapido", si: /(rapid|hoy|ya mismo|poco tiempo|express|almuerzo)/,
+      busca: null, intro: "Si tiene poco tiempo, estos son los más rápidos:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barato|economic|presupuesto|tarifa)/,
+      busca: null, intro: "Estos son los precios de referencia, de menor a mayor:" }
+  ];
+
+  var MESA = D.modo === "mesa";
+  var LISTA = D.carta || D.servicios;
+  if (D.grupo === "restaurante") REGLAS = [
+    { id: "veg", si: /(sin carne|vegetari|vegan|verdura|ensalad|liviano|ligero|saludable|fit)/,
+      busca: [/ensalad|primavera|vegetal|bowl|acai|avena|verdur|florentina/], intro: "Sin carne o más livianos, le recomendamos:" },
+    { id: "pasta", si: /(pasta|spaghetti|penne|lasa|italian|alfredo|carbonara)/,
+      busca: [/bolog|alfredo|carbonara|pasta|lasa|risotto|penne|spaghetti/], intro: "De pasta, lo que más sale:" },
+    { id: "mar", si: /(camaron|mar|pescad|marisc)/, busca: [/camaron|pescad|marin/], intro: "Con mariscos tenemos:" },
+    { id: "evento", si: /(aniversario|cumple|celebra|cita|romant|especial|cena|grupo|empresa|familia)/,
+      busca: [/osobuco|risotto|lomo|parmesan|platano|carbonara/], intro: "Para una ocasión especial, estos platos no fallan. Le sugerimos reservar mesa:" },
+    { id: "compartir", si: /(compartir|picar|entrada|para dos|para 2)/, busca: [/platano|arroz|entrada|tabla|brownie|waffle/], intro: "Para compartir en la mesa:" },
+    { id: "dulce", si: /(postre|dulce|cafe|brownie|waffle|pancake|merienda|onces)/, busca: [/postre|brownie|waffle|pancake|latte|cafe|tiramis/], intro: "Para algo dulce o un café:" },
+    { id: "proteina", si: /(protein|gym|gimnasio|entren|muscul|deport)/, busca: [/protein|batido|pollo|huevo|bowl/], intro: "Para después de entrenar:" },
+    { id: "rapido", si: /(rapid|almuerzo|ya mismo|poco tiempo|express)/, busca: null, intro: "Si tiene poco tiempo, estos salen rápido:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barato|economic|presupuesto|mas pedido|recomiend)/, busca: null, intro: "Estos son los más pedidos, con su precio:" }
+  ];
+  if (D.grupo === "barberia") REGLAS = [
+    { id: "evento", si: /(boda|matrimonio|evento|fiesta|grado|entrevista|cita|reunion|cumple|foto)/,
+      busca: [/corte \+ barba/, /afeit/, /ceja|perfil/], intro: "Para llegar impecable a un evento, venga el mismo día o el anterior. Le recomendamos:" },
+    { id: "barba", si: /(barba|bigote|afeit|perfil)/, busca: [/barba/, /afeit/], intro: "Para la barba tenemos:" },
+    { id: "nino", si: /(nino|hijo|pequeno|infantil)/, busca: [/nino/], intro: "Para los más pequeños:" },
+    { id: "corte", si: /(cort|pelo|cabello|fade|degradad|maquina|tijera)/, busca: [/corte/], intro: "Para corte tenemos:" },
+    { id: "rapido", si: /(rapid|hoy|ya mismo|poco tiempo|express|almuerzo)/, busca: null, intro: "Si tiene poco tiempo, estos son los más rápidos:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barato|economic)/, busca: null, intro: "Estos son los precios, de menor a mayor:" }
+  ];
+  if (D.grupo === "veterinaria") REGLAS = [
+    { id: "vacuna", si: /(vacun|refuerzo|cachorr|gatit|primera)/, busca: [/vacun/, /desparasit/, /consulta general/], intro: "Para vacunas le recomendamos venir con el carné. Esto es lo que necesita:" },
+    { id: "enfermo", si: /(no quiere comer|vomit|diarrea|enferm|decaid|cojea|tose|herid|duele|rasca|picaz)/,
+      busca: [/consulta/], intro: "Lo mejor es que un veterinario lo revise pronto. Le recomendamos:" },
+    { id: "gato", si: /(gato|gata|felin|michi)/, busca: [/felina/, /vacun/, /desparasit/], intro: "Para gatos tenemos consulta con manejo felino:" },
+    { id: "bano", si: /(bano|corte|peluquer|pelo|unas|oler|huele|limpi)/, busca: [/bano/, /unas/], intro: "Para baño y arreglo:" },
+    { id: "viaje", si: /(viaj|avion|certific|exterior)/, busca: [/certificado/, /vacun/], intro: "Para viajar con su mascota necesita:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barato|consulta)/, busca: null, intro: "Estos son los precios de referencia, de menor a mayor:" }
+  ];
+
+  if (D.grupo === "floristeria") REGLAS = [
+    { id: "amor", si: /(aniversario|amor|novia|novio|esposa|esposo|pareja|romant|san valentin|amor y amistad|perdon|declar)/,
+      busca: [/rosa/, /caja/, /orquide/], intro: "Para decirlo con flores, estos nunca fallan:" },
+    { id: "cumple", si: /(cumple|mama|madre|amiga|felicit|grado|regalo|sorpresa|gracias)/,
+      busca: [/temporada/, /girasol/, /caja/, /orquide/], intro: "Para un regalo de cumpleaños o de gracias, le recomendamos:" },
+    { id: "duelo", si: /(condolenc|funeral|fallec|velorio|pesame|luto|misa)/,
+      busca: [/condolenc/, /orquide/], intro: "Lo acompañamos. Para enviar sus condolencias le sugerimos:" },
+    { id: "evento", si: /(evento|boda|matrimonio|fiesta|empresa|oficina|decora|centro de mesa|quince)/,
+      busca: [/evento/, /suscrip/, /caja/], intro: "Para eventos y espacios tenemos:" },
+    { id: "planta", si: /(planta|matera|dure|duradera|orquide)/, busca: [/orquide/], intro: "Si quiere algo que dure semanas:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barato|economic|presupuesto)/, busca: null, intro: "Estos son los precios, de menor a mayor:" }
+  ];
+  if (D.grupo === "tienda") REGLAS = [
+    { id: "funda", si: /(funda|estuche|carcasa|protec|resist|se me cae|golpe|cubr)/,
+      busca: [/flex/, /fibra/, /transparente/, /silicona/], intro: "Para proteger su celular, estas son las que más se llevan:" },
+    { id: "viaje", si: /(viaj|bateria|pila|se me descarga|dura poco|todo el dia|paseo|calle)/,
+      busca: [/bateria/, /cable/], intro: "Para que no se quede sin batería por fuera:" },
+    { id: "carga", si: /(cargad|cargar|carga|enchuf|cable|lento|rapid|escritorio|mesa de noche|reloj)/,
+      busca: [/cargador/, /base/, /cable/], intro: "Para cargar más rápido y sin enredos:" },
+    { id: "regalo", si: /(regalo|cumple|sorpresa|navidad|amig|novi|mama|papa)/,
+      busca: [/base/, /magnetica/, /flex/], intro: "Para regalar, estos nunca fallan:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barato|economic|presupuesto)/, busca: null, intro: "Estos son los precios, de menor a mayor:" }
+  ];
+  if (D.grupo === "bodegas") REGLAS = [
+    { id: "poco", si: /(poco|cajas|ropa|maleta|navidad|bicicleta|bici|tabla|closet|pasillo|temporada)/,
+      busca: [/pequena/, /mediana/], intro: "Para unas cajas y lo que usa poco, le alcanza con:" },
+    { id: "trasteo", si: /(trast|mudanz|remodel|obra|apartamento|apto|casa|muebles|nevera|lavadora|llaves)/,
+      busca: [/mediana/, /grande$/, /extra/], intro: "Para un trasteo, según el tamaño de su casa:" },
+    { id: "negocio", si: /(negocio|mercan|inventario|empresa|tienda|archivo|equipo|evento|estante|bodega grande)/,
+      busca: [/extra/, /grande$/], intro: "Para la mercancía o los equipos de su negocio:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barat|economic|presupuesto)/, busca: null, intro: "Estos son los precios por mes, de menor a mayor:" }
+  ];
+  if (D.grupo === "ceramica") REGLAS = [
+    { id: "nuevo", si: /(nunca|primera|principiante|empez|no se|sin experiencia|aprender|torno)/,
+      busca: [/primer torno/, /modelado/], intro: "Si es su primera vez, empiece por aquí:" },
+    { id: "pareja", si: /(pareja|novi|espos|cita|amig|aniversario|dos|regalo|cumple)/,
+      busca: [/cita de barro/, /primer torno/], intro: "Para venir con alguien, esta es la favorita:" },
+    { id: "grupo", si: /(empresa|equipo|grupo|despedida|familia|privad|oficina|evento)/,
+      busca: [/privada/], intro: "Para grupos tenemos el taller solo para ustedes:" },
+    { id: "mano", si: /(mano|sin torno|modelar|nino|hij|tranquil|relaj)/,
+      busca: [/modelado/], intro: "Para algo tranquilo y a mano:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barat|economic|presupuesto)/, busca: null, intro: "Estos son los precios, de menor a mayor:" }
+  ];
+  if (D.grupo === "tenis") REGLAS = [
+    { id: "techo", si: /(techo|cubiert|lluv|llueve|indoor|frio)/,
+      busca: [/cancha 1$/, /cancha 2$/], intro: "Bajo techo, así llueva:" },
+    { id: "polvo", si: /(polvo|ladrillo|arcilla|tierra|clay|lent)/,
+      busca: [/cancha 2$/, /cancha 4$/], intro: "En polvo de ladrillo:" },
+    { id: "central", si: /(torneo|central|publico|partido|important|compet|final)/,
+      busca: [/cancha 2$/], intro: "Para un partido importante, nuestra cancha central:" },
+    { id: "dura", si: /(dura|rapid|cemento|asfalt|sintet)/,
+      busca: [/cancha 1$/, /cancha 3$/], intro: "En cancha dura:" },
+    { id: "aire", si: /(aire libre|sol|afuera|jardin|exterior|dia)/,
+      busca: [/cancha 3$/, /cancha 4$/], intro: "Al aire libre, en el jardín:" },
+    { id: "noche", si: /(noche|tarde|despues|trabajo|luces|luz)/,
+      busca: [/cancha 1$/, /cancha 3$/, /cancha 2$/], intro: "Todas tienen luz para jugar de noche. Las favoritas a esa hora:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barat|economic|presupuesto)/, busca: null, intro: "Estos son los precios por hora, de menor a mayor:" }
+  ];
+  if (D.grupo === "reparacion") REGLAS = [
+    { id: "pantalla", si: /(pantalla|vidrio|rot|quebr|partid|cay|grieta|tactil|touch|linea|mancha)/,
+      busca: [/cambio de pantalla/, /pantalla de portatil/], intro: "Para la pantalla, según el equipo:" },
+    { id: "bateria", si: /(bateria|carga|cargador|descarga|dura|inflad|puerto|enchuf)/,
+      busca: [/bateria/, /puerto/], intro: "Si es la batería o la carga:" },
+    { id: "calor", si: /(calient|calor|ventilad|ruido|lent|apaga solo|polvo)/,
+      busca: [/limpieza/, /formateo/], intro: "Cuando se calienta o va lento, casi siempre es esto:" },
+    { id: "teclado", si: /(teclado|tecla|touchpad|mouse|clic|cafe|liquido|agua|derram)/,
+      busca: [/teclado/, /revision/], intro: "Si fue el teclado o le cayó líquido:" },
+    { id: "nose", si: /(no se|no prende|no enciende|muerto|nada|revis|diagnost|no sabe)/,
+      busca: [/revision/], intro: "Tráigalo a revisión: le decimos qué tiene y cuánto cuesta, sin compromiso." },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barat|economic|presupuesto)/, busca: null, intro: "Estos son los precios, de menor a mayor:" }
+  ];
+  if (D.grupo === "odontologia") REGLAS = [
+    { id: "dolor", si: /(duele|dolor|muela|sensib|hinchad|inflam|sangr|urgenc|partio|roto|quebr)/,
+      busca: [/urgencia/, /valoracion$/, /endodoncia/, /resina/], intro: "Si tiene dolor, lo mejor es que lo revisemos pronto. Le recomendamos:" },
+    { id: "blanco", si: /(blanc|amarill|manch|estetic|bonit|sonrisa|carillas|diseno)/,
+      busca: [/blanqueam/, /diseno/, /limpieza/], intro: "Para una sonrisa más blanca y bonita:" },
+    { id: "limpieza", si: /(limpi|sarro|control|revision|chequeo|hace mucho|profilax)/,
+      busca: [/limpieza/, /valoracion$/], intro: "Para ponerse al día le sugerimos:" },
+    { id: "orto", si: /(brackets|ortodon|torcid|alinea|frenillo|apinad)/, busca: [/ortodoncia/], intro: "Para enderezar los dientes, empezamos por:" },
+    { id: "nino", si: /(nino|hijo|hija|infantil|pequen)/, busca: [/valoracion$/, /limpieza/], intro: "Para los niños, la primera visita es así:" },
+    { id: "precio", si: /(precio|cuanto|vale|cuesta|barato|economic|valoracion)/, busca: null, intro: "Estos son los precios de referencia, de menor a mayor:" }
+  ];
+
+  function recomendar(texto) {
+    var t = norm(texto);
+    var regla = null;
+    for (var i = 0; i < REGLAS.length; i++) if (REGLAS[i].si.test(t)) { regla = REGLAS[i]; break; }
+    var lista = LISTA.map(function (s, i) { return { s: s, i: i }; });
+    var elegidos;
+    if (!regla) {
+      return { intro: MESA ? "Le cuento lo que más se pide. Si me dice qué se le antoja, le recomiendo mejor:" : D.grupo === "veterinaria" ? "Le cuento lo que más nos piden. Si me dice qué le pasa a su mascota, le oriento mejor:" : D.grupo === "floristeria" ? "Le cuento lo que más nos piden. Si me dice para quién son o qué celebra, le recomiendo mejor:" : D.grupo === "odontologia" ? "Le cuento lo que más nos piden. Si me dice qué le molesta, le oriento mejor:" : D.grupo === "tienda" ? "Le cuento lo que más se lleva. Si me dice qué celular tiene o qué necesita, le recomiendo mejor:" : D.grupo === "bodegas" ? "Estos son nuestros tamaños. Si me dice qué quiere guardar, le recomiendo mejor:" : D.grupo === "ceramica" ? "Estas son nuestras clases. Si me dice con quién viene, le recomiendo mejor:" : D.grupo === "tenis" ? "Estas son nuestras canchas. Si me dice cómo le gusta jugar, le recomiendo mejor:" : D.grupo === "reparacion" ? "Esto es lo que más reparamos. Si me dice qué le pasa a su equipo, le oriento mejor:" : "Le cuento lo que más piden nuestr" + (D.grupo === "barberia" ? "os clientes" : "as clientas") + ". Si me dice para qué ocasión es, le recomiendo mejor:", items: lista.slice(0, 3), sin: true };
+    }
+    if (regla.id === "rapido" && MESA) elegidos = lista.slice().sort(function (a, b) { return a.s.precio - b.s.precio; }).slice(0, 3);
+    else if (regla.id === "rapido") elegidos = lista.slice().sort(function (a, b) { return a.s.minutos - b.s.minutos; }).slice(0, 3);
+    else if (regla.id === "precio") elegidos = lista.filter(function (x) { return x.s.precio > 0; }).sort(function (a, b) { return a.s.precio - b.s.precio; }).slice(0, 4);
+    else {
+      elegidos = [];
+      regla.busca.forEach(function (re) {
+        lista.forEach(function (x) { if (re.test(norm(x.s.nombre)) && elegidos.indexOf(x) < 0) elegidos.push(x); });
+      });
+      elegidos = elegidos.slice(0, 3);
+    }
+    if (!elegidos.length) return { intro: "Ese servicio no aparece en nuestra lista, pero escríbanos y le decimos si lo hacemos. Mientras, esto es lo que ofrecemos:", items: lista.slice(0, 3), sin: true };
+    return { intro: regla.intro, items: elegidos };
+  }
+
+  function burbuja(quien, nodo) {
+    var b = el("div", "as-msg as-" + quien);
+    if (typeof nodo === "string") b.textContent = nodo; else b.appendChild(nodo);
+    chat.appendChild(b);
+    var ancla = quien === "ia" && b.previousElementSibling ? b.previousElementSibling : b;
+    chat.scrollTop = Math.max(0, ancla.offsetTop - 8);
+    return b;
+  }
+
+  function responder(texto) {
+    burbuja("yo", texto);
+    var escribiendo = burbuja("ia", "Escribiendo…");
+    escribiendo.classList.add("as-escribiendo");
+    setTimeout(function () {
+      escribiendo.remove();
+      var r = recomendar(texto);
+      var cont = el("div");
+      cont.appendChild(el("p", null, r.intro));
+      var ul = el("ul", "as-recs");
+      r.items.forEach(function (x) {
+        var li = el("li");
+        var info = el("span");
+        info.appendChild(el("b", null, x.s.nombre));
+        info.appendChild(el("small", null, x.s.precio_txt + (x.s.duracion_txt ? " · " + x.s.duracion_txt : "")));
+        var btn = el("button", "as-reservar", MESA ? "Reservar mesa" : D.grupo === "tienda" ? "Añadir" : D.grupo === "bodegas" ? "Pedir" : "Reservar");
+        btn.type = "button";
+        btn.setAttribute("data-elegir", MESA ? "-1" : String(x.i));
+        btn.setAttribute("aria-label", "Reservar " + x.s.nombre);
+        li.appendChild(info); li.appendChild(btn); ul.appendChild(li);
+      });
+      cont.appendChild(ul);
+      burbuja("ia", cont);
+    }, 650);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = input.value.trim();
+    if (!t) return;
+    input.value = "";
+    responder(t);
+  });
+  caja.querySelectorAll("[data-pregunta]").forEach(function (b) {
+    b.addEventListener("click", function () { responder(b.getAttribute("data-pregunta")); });
+  });
+  // Los botones "Reservar" del chat usan el mismo mecanismo que la lista de servicios
+  chat.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-elegir]");
+    if (b && window.elegirServicioDemo) window.elegirServicioDemo(Number(b.getAttribute("data-elegir")));
+  });
+
+  burbuja("ia", "Hola, soy el asistente de " + D.nombre_corto + ". " + ((D.v && D.v.as_hola) || "Cuénteme qué se quiere hacer o para qué ocasión, y le recomiendo servicios con precio."));
+})();
+</script>
+<script>window.addEventListener("DOMContentLoaded",function(){ /* v3 · motor de animaciones. Sin dependencias salvo Lenis (desplazamiento suave, solo escritorio y si no se
+   pidió reducir movimiento). Atributos:
+   data-split            titular que entra palabra a palabra
+   data-rv[="fade|izq|zoom"]  bloque que aparece al entrar en pantalla (data-d="120" = retraso ms)
+   .rv-img               imagen que se destapa con telón
+   data-par="0.15"       paralaje vertical (positivo = más lento que el scroll)
+   data-prog             escribe --p (0..1) según avanza su contenedor alto (para efectos "pegados")
+   data-horiz            pista horizontal dentro de un [data-prog]: se mueve de lado al bajar
+   data-marquee="1"      marquesina infinita; acelera y cambia de sentido con el scroll
+   data-cuenta="4.6"     cifra que cuenta desde 0
+   data-foto="url"       en filas de lista: la foto sigue al cursor (solo ratón)
+   data-luz              frase que se enciende palabra a palabra con el scroll */
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var raton = window.matchMedia("(pointer: fine)").matches;
+  var vh = window.innerHeight;
+
+  // 1. Partir titulares en palabras (conserva <em>, <br>, etc.)
+  var cuenta = 0;
+  function partir(nodo) {
+    Array.prototype.slice.call(nodo.childNodes).forEach(function (h) {
+      if (h.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        h.textContent.split(/(\s+)/).forEach(function (p) {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
+          var w = document.createElement("span"); w.className = "w";
+          var wi = document.createElement("span"); wi.className = "wi"; wi.textContent = p;
+          wi.style.setProperty("--i", cuenta++);
+          w.appendChild(wi); frag.appendChild(w);
+        });
+        h.parentNode.replaceChild(frag, h);
+      } else if (h.nodeType === 1 && h.tagName !== "BR") partir(h);
+    });
+  }
+  document.querySelectorAll("[data-split]").forEach(function (e) { cuenta = 0; e.setAttribute("aria-label", e.textContent.replace(/\s+/g, " ").trim()); partir(e); e.querySelectorAll(".w").forEach(function (w) { w.setAttribute("aria-hidden", "true"); }); });
+
+  // 2. Frases que se encienden
+  var luces = [];
+  document.querySelectorAll("[data-luz]").forEach(function (e) {
+    var palabras = e.textContent.trim().split(/\s+/);
+    var sr = document.createElement("span"); sr.className = "sr"; sr.textContent = e.textContent.trim();
+    e.innerHTML = palabras.map(function (p) { return '<span class="lw" aria-hidden="true">' + p + "</span>"; }).join(" ");
+    e.appendChild(sr);
+    luces.push({ el: e, ws: e.querySelectorAll(".lw") });
+  });
+
+  // 2b. Titulares que llenan el ancho exacto de su caja: data-ajustar (opcional data-max="260")
+  var ajustables = [].slice.call(document.querySelectorAll("[data-ajustar]"));
+  function ajustar() {
+    ajustables.forEach(function (e) {
+      var ancho = e.parentNode.clientWidth - parseFloat(getComputedStyle(e.parentNode).paddingLeft) - parseFloat(getComputedStyle(e.parentNode).paddingRight);
+      e.style.whiteSpace = "nowrap"; e.style.width = "max-content"; e.style.fontSize = "100px";
+      var w = e.getBoundingClientRect().width || 1, max = parseFloat(e.getAttribute("data-max")) || 9999;
+      e.style.fontSize = Math.min(max, Math.floor(100 * ancho / w * 0.995)) + "px";
+      e.style.width = "";
+    });
+  }
+  ajustar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+  window.addEventListener("resize", ajustar);
+
+  // 3. Aparecer al entrar
+  document.querySelectorAll("[data-d]").forEach(function (e) { e.style.setProperty("--d", e.getAttribute("data-d") + "ms"); });
+  var aparecen = document.querySelectorAll("[data-split],[data-rv],.rv-img,[data-cuenta]");
+  function contar(e) {
+    var fin = parseFloat(e.getAttribute("data-cuenta")), dec = (e.getAttribute("data-cuenta").split(".")[1] || "").length;
+    var suf = e.getAttribute("data-suf") || "", t0 = null, dur = 1600;
+    if (quieto) { e.textContent = fin.toFixed(dec).replace(".", ",") + suf; return; }
+    function paso(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 4);
+      e.textContent = (fin * k).toFixed(dec).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + suf;
+      if (k < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
+  if ("IntersectionObserver" in window && !quieto) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        x.target.classList.add("in");
+        if (x.target.hasAttribute("data-cuenta")) contar(x.target);
+        io.unobserve(x.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    aparecen.forEach(function (e) {
+      // lo que ya está en la primera pantalla entra cuando cargan las fuentes
+      if (e.closest(".portada")) return;
+      io.observe(e);
+    });
+    var intro = function () {
+      doc.classList.add("cargado");
+      document.querySelectorAll(".portada [data-split],.portada [data-rv],.portada .rv-img,.portada [data-cuenta]").forEach(function (e) {
+        e.classList.add("in"); if (e.hasAttribute("data-cuenta")) contar(e);
+      });
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(intro); });
+    setTimeout(intro, 1200);
+  } else {
+    aparecen.forEach(function (e) { e.classList.add("in"); if (e.hasAttribute("data-cuenta")) contar(e); });
+    doc.classList.add("cargado");
+  }
+
+  // 4. Desplazamiento suave (solo con ratón)
+  var lenis = null;
+  if (!quieto && raton && window.Lenis) {
+    lenis = new window.Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -80 },
+      prevent: function (n) { return n.closest && n.closest(".as-chat,iframe,.no-lenis"); } });
+    window.lenisDemo = lenis;
+    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    var nativo = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (o) {
+      if (this.closest(".as-chat")) return nativo.apply(this, arguments);
+      lenis.scrollTo(this, { offset: -80, immediate: !(o && o.behavior === "smooth") });
+    };
+  }
+
+  // 5. Efectos ligados al scroll (un solo bucle)
+  var pars = [].slice.call(document.querySelectorAll("[data-par]")).map(function (e) { return { el: e, k: parseFloat(e.getAttribute("data-par")) || 0.1 }; });
+  var progs = [].slice.call(document.querySelectorAll("[data-prog]"));
+  var horiz = [].slice.call(document.querySelectorAll("[data-horiz]"));
+  var marqs = [].slice.call(document.querySelectorAll("[data-marquee]")).map(function (m) {
+    m.classList.add("marquesina");
+    var pista = m.querySelector(".pista");
+    pista.innerHTML += pista.innerHTML; // duplicado para el bucle
+    pista.querySelectorAll("*").forEach(function (e, i) { if (i >= pista.children.length / 2) e.setAttribute("aria-hidden", "true"); });
+    return { el: m, pista: pista, v: parseFloat(m.getAttribute("data-marquee")) || 1, x: 0, dir: 1, visible: true };
+  });
+  if ("IntersectionObserver" in window) {
+    var vis = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target._vis = x.isIntersecting; }); });
+    marqs.forEach(function (m) { vis.observe(m.el); });
+  }
+  // Las fotos de las pistas horizontales se piden antes de llegar (si no, aparecen en blanco al deslizar)
+  if ("IntersectionObserver" in window) {
+    var pre = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.querySelectorAll("img[loading=lazy]").forEach(function (i) { i.loading = "eager"; }); pre.unobserve(x.target); } });
+    }, { rootMargin: "100% 0px" });
+    horiz.forEach(function (h) { pre.observe(h.closest("[data-prog]")); });
+  }
+  function medirHoriz() {
+    horiz.forEach(function (h) {
+      var cont = h.closest("[data-prog]");
+      var extra = Math.max(0, h.scrollWidth - window.innerWidth);
+      h._extra = extra;
+      cont.style.height = (extra + window.innerHeight) + "px";
+    });
+  }
+  var ultimoY = window.scrollY, vel = 0, barra = document.getElementById("barra"), acumulado = 0;
+  function tick() {
+    var y = window.scrollY, dy = y - ultimoY; ultimoY = y;
+    vel += (dy - vel) * 0.12;
+    if (!quieto) {
+      pars.forEach(function (p) {
+        var r = p.el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var c = r.top + r.height / 2 - vh / 2;
+        p.el.style.transform = "translate3d(0," + (c * -p.k).toFixed(1) + "px,0)";
+      });
+      progs.forEach(function (e) {
+        var r = e.getBoundingClientRect(), recorrido = r.height - vh;
+        if (r.bottom < -50 || r.top > vh + 50) return;
+        var p = recorrido > 0 ? Math.min(1, Math.max(0, -r.top / recorrido)) : Math.min(1, Math.max(0, 1 - r.top / vh));
+        e.style.setProperty("--p", p.toFixed(4));
+        var h = e.querySelector("[data-horiz]");
+        if (h) h.style.transform = "translate3d(" + (-p * h._extra).toFixed(1) + "px,0,0)";
+      });
+      marqs.forEach(function (m) {
+        if (m.el._vis === false) return;
+        if (Math.abs(dy) > 0.5) m.dir = dy > 0 ? 1 : -1;
+        var mitad = m.pista.scrollWidth / 2;
+        m.x -= (m.v * 0.6 + Math.min(Math.abs(vel) * 0.35, 18)) * m.dir;
+        if (m.x <= -mitad) m.x += mitad; if (m.x > 0) m.x -= mitad;
+        m.pista.style.transform = "translate3d(" + m.x.toFixed(1) + "px,0,0)";
+      });
+      luces.forEach(function (l) {
+        var r = l.el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+        var n = Math.round(p * l.ws.length);
+        for (var i = 0; i < l.ws.length; i++) l.ws[i].classList.toggle("on", i < n);
+      });
+    }
+    // Barra: oculta al bajar, visible al subir
+    if (barra) {
+      acumulado = (dy > 0) === (acumulado > 0) ? acumulado + dy : dy;
+      if (y < 120 || acumulado < -40) barra.classList.remove("oculta");
+      else if (acumulado > 60 && !barra.contains(document.activeElement)) barra.classList.add("oculta");
+    }
+    requestAnimationFrame(tick);
+  }
+  function medir() { vh = window.innerHeight; medirHoriz(); }
+  window.addEventListener("resize", medir);
+  window.addEventListener("load", medir);
+  medir();
+  requestAnimationFrame(tick);
+
+  // 6. Foto que sigue al cursor sobre las filas de la lista
+  if (raton && !quieto) {
+    var filas = document.querySelectorAll("[data-foto]");
+    if (filas.length) {
+      var cf = document.createElement("div"); cf.className = "cursor-foto"; cf.setAttribute("aria-hidden", "true");
+      var ci = document.createElement("img"); ci.alt = ""; cf.appendChild(ci); document.body.appendChild(cf);
+      var mx = 0, my = 0, cx = 0, cy = 0, activo = false;
+      filas.forEach(function (f) {
+        f.addEventListener("mouseenter", function () { ci.src = f.getAttribute("data-foto"); cf.classList.add("on"); activo = true; });
+        f.addEventListener("mouseleave", function () { cf.classList.remove("on"); activo = false; });
+      });
+      window.addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; });
+      (function seguir() {
+        cx += (mx - cx) * 0.14; cy += (my - cy) * 0.14;
+        cf.style.transform = "translate(" + (cx + 30).toFixed(1) + "px," + (cy - 160).toFixed(1) + "px) scale(" + (activo ? 1 : 0.6) + ") rotate(" + Math.max(-8, Math.min(8, (mx - cx) * 0.08)).toFixed(2) + "deg)";
+        requestAnimationFrame(seguir);
+      })();
+    }
+  }
+
+  // 7. Marcar el día de hoy en el horario
+  var hoyFila = document.querySelector('.horario tr[data-dia="' + ((new Date().getDay() + 6) % 7) + '"]');
+  if (hoyFila) hoyFila.classList.add("hoy");
+})();
+ });</script>
+</body>
+</html>
