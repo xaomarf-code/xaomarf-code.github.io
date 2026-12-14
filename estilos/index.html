@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estilos de web · Salón Digital</title>
+<meta name="description" content="Catálogo de estilos de página web: 3D animado, minimalista, lujo oscuro, colorido, moderno en tarjetas y más. Escoja el suyo y lo adaptamos a su negocio.">
+<meta name="theme-color" content="#f4f4f2">
+<link rel="canonical" href="https://xaomarf-code.github.io/estilos/">
+<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
+<meta property="og:title" content="Estilos de web · Salón Digital">
+<meta property="og:description" content="Escoja el estilo de su web y lo adaptamos a su negocio.">
+<link rel="preload" href="../assets/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";src:url(../assets/fonts/intertight.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+:root{--fondo:#f4f4f2;--blanco:#fff;--negro:#0d0d0d;--gris:#5c5c5c;--linea:#d9d9d6;--suave:cubic-bezier(.2,.7,.1,1)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--negro);font:400 16px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--negro);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.pill svg{width:18px;height:18px;flex:none}
+.pill:hover,.pill.llena{background:var(--negro);color:#fff}
+.pill.llena:hover{background:#333}
+.pill.clara{border-color:#fff;color:#fff}
+.pill.clara:hover{background:#fff;color:var(--negro)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.logo{font-weight:700;font-size:16px;line-height:1.05;letter-spacing:-.01em;text-decoration:none}
+.nav{display:none;gap:28px;font-size:15px}
+.nav a{text-decoration:none}
+.nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.top .pill{min-height:44px;padding:8px 18px;font-size:14px}
+
+.hero{padding:56px 0 40px;display:grid;gap:22px}
+.hero h1{font-size:clamp(46px,11vw,124px);font-weight:500;line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
+.hero p{max-width:52ch;color:#2b2b2b}
+.saltos{display:flex;gap:8px;overflow-x:auto;padding:6px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.saltos::-webkit-scrollbar{display:none}
+.saltos a{flex:none;padding:8px 14px;border:1px solid var(--linea);border-radius:999px;background:var(--blanco);font-size:14px;text-decoration:none;transition:border-color .2s}
+.saltos a:hover{border-color:var(--negro)}
+
+.estilo{padding:64px 0;border-top:1px solid var(--linea)}
+.e-grid{display:grid;gap:34px;align-items:center}
+.e-txt{display:grid;gap:16px;align-content:start}
+.e-n{font-size:14px;color:var(--gris)}
+.e-txt h2{font-size:clamp(40px,7vw,76px);font-weight:500;line-height:.95;letter-spacing:-.04em}
+.e-txt > p{color:#2b2b2b;max-width:46ch}
+.rasgos{display:flex;flex-wrap:wrap;gap:8px}
+.rasgos li{padding:6px 12px;background:var(--blanco);border:1px solid var(--linea);border-radius:999px;font-size:14px}
+.ideal{font-size:14px;color:var(--gris)}
+.ideal b{color:var(--negro);font-weight:600}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* Equipos: portátil y celular */
+.equipos{position:relative;padding:0 0 46px;perspective:1600px}
+.portatil{display:block;position:relative;border-radius:14px;background:#111;padding:10px 10px 0;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);text-decoration:none;
+  transform-origin:50% 100%;transition:transform 1.4s var(--suave),box-shadow .4s}
+.portatil::after{content:"";display:block;height:14px;margin:0 -24px;border-radius:0 0 14px 14px;background:linear-gradient(#cfcfcc,#a9a9a6);position:relative;top:0}
+.pantalla{aspect-ratio:16/10;overflow:hidden;border-radius:6px 6px 0 0;background:#222}
+.pantalla img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s var(--suave)}
+.celular{position:absolute;right:-6px;bottom:0;width:27%;min-width:96px;border-radius:22px;background:#111;padding:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transition:transform 1.4s var(--suave) .1s}
+.celular img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:50% 0;border-radius:17px}
+@media(hover:hover){.portatil:hover .pantalla img{transform:scale(1.03)}}
+.js .equipos .portatil{transform:rotateX(18deg) translateY(30px) scale(.94)}
+.js .equipos .celular{transform:translateY(70px) rotate(4deg);opacity:0;transition:transform 1.4s var(--suave) .15s,opacity .8s .15s}
+.js .equipos.in .portatil{transform:none}
+.js .equipos.in .celular{transform:none;opacity:1}
+
+.cierre{background:var(--negro);color:#fff;padding:80px 0}
+.cierre h2{font-size:clamp(40px,8vw,92px);font-weight:500;line-height:.95;letter-spacing:-.04em;text-transform:uppercase;max-width:14ch}
+.cierre p{margin-top:18px;color:#c4c4c4;max-width:48ch}
+.cierre .acc{margin-top:28px}
+footer{padding:40px 0 60px;font-size:14px;color:var(--gris)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--suave),transform .9s var(--suave)}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:760px){
+  .wrap{padding:0 40px}
+  .nav{display:flex}
+  .saltos{margin:0;padding:6px 0 18px;flex-wrap:wrap}
+  .estilo{padding:100px 0}
+  .e-grid{grid-template-columns:1.35fr 1fr;gap:64px}
+  .estilo:nth-of-type(even) .e-grid{grid-template-columns:1fr 1.35fr}
+  .estilo:nth-of-type(even) .equipos{order:2}
+  .celular{right:-22px}
+}
+@media(prefers-reduced-motion:reduce){.js .equipos .portatil,.js .equipos .celular{transform:none!important;opacity:1!important}.rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="../">Salón<br>Digital</a>
+    <nav class="nav" aria-label="Secciones"><a href="../#su-negocio">Su negocio</a><a href="./" aria-current="page">Estilos</a><a href="../#precios">Precios</a><a href="../#contacto">Contacto</a></nav>
+    <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Escribirnos <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main>
+  <div class="hero">
+    <h1>Escoja el estilo de su web.</h1>
+    <p>Cada negocio es distinto, y su web también. Estos son 14 estilos que hacemos. Cualquiera sirve para cualquier negocio: le ponemos su nombre, su logo, sus fotos y sus precios.</p>
+  </div>
+  <nav class="saltos" aria-label="Estilos"><a href="#tresd">3D animado</a><a href="#minimal">Minimalista clásico</a><a href="#editorial">Editorial animado</a><a href="#aura">Producto estrella</a><a href="#bento">Moderno en tarjetas</a><a href="#barbero">Tipográfico</a><a href="#osteria">Clásico de revista</a><a href="#floreria">Natural y cálido</a><a href="#vitrina">Tienda en línea</a><a href="#persiana">Persiana amarilla</a><a href="#barro">Taller artesanal</a><a href="#saque">Club de noche</a><a href="#brasa">Callejero y atrevido</a><a href="#taller">Técnico y preciso</a></nav>
+  </main>
+</div>
+
+<section class="estilo" id="tresd">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-cafe/" aria-label="Ver el ejemplo en vivo: 3D animado">
+        <div class="pantalla"><img src="../assets/estilos/tresd-d.webp" alt="Portada de una web en estilo 3d animado, en computador" width="1200" height="750" loading="eager" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/tresd-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con cafetería</p>
+      <h2>3D animado</h2>
+      <p>Un objeto en 3D que gira y se mueve mientras el cliente baja por la página, fotos que vuelan hacia la pantalla y letras con brillo. Es el estilo que más impresiona.</p>
+      <ul class="rasgos"><li>Objeto 3D propio del negocio</li><li>Fondo oscuro con luz cálida</li><li>Efectos al hacer scroll</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Cafés, bares, marcas con un producto estrella</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-cafe/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%AB3D%20animado%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="minimal">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-estetica/" aria-label="Ver el ejemplo en vivo: Minimalista clásico">
+        <div class="pantalla"><img src="../assets/estilos/minimal-d.webp" alt="Portada de una web en estilo minimalista clásico, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/minimal-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con salón de belleza</p>
+      <h2>Minimalista clásico</h2>
+      <p>Blanco y negro, fotos grandes a todo el ancho y el nombre enorme arriba, como las tiendas de moda. Nada sobra: la foto y el precio hablan solos.</p>
+      <ul class="rasgos"><li>Blanco y negro</li><li>Fotos a todo el ancho</li><li>Letra pequeña en mayúsculas</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Salones de belleza, boutiques, estudios de diseño</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-estetica/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABMinimalista%20cl%C3%A1sico%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="editorial">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-peluqueria/" aria-label="Ver el ejemplo en vivo: Editorial animado">
+        <div class="pantalla"><img src="../assets/estilos/editorial-d.webp" alt="Portada de una web en estilo editorial animado, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/editorial-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con peluquería</p>
+      <h2>Editorial animado</h2>
+      <p>Como una revista de moda: letras finas y anchas, mucho aire y fotos grandes. Al bajar, la portada se abre en un abanico con seis estilos distintos que giran alrededor del perfil.</p>
+      <ul class="rasgos"><li>Portada en abanico al hacer scroll</li><li>Tonos lila y blanco</li><li>Precios por nivel del estilista</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Peluquerías, estudios de color, salones de belleza</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-peluqueria/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABEditorial%20animado%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="aura">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-veterinaria/" aria-label="Ver el ejemplo en vivo: Producto estrella">
+        <div class="pantalla"><img src="../assets/estilos/aura-d.webp" alt="Portada de una web en estilo producto estrella, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/aura-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con veterinaria</p>
+      <h2>Producto estrella</h2>
+      <p>Como la página de un producto de diseño: portada a todo color con letras enormes, secciones negras con puntos que se encienden sobre la foto, tarjetas oscuras, franjas claras y una barra fija abajo que sigue la sección.</p>
+      <ul class="rasgos"><li>Portada a todo color con letras gigantes</li><li>Puntos que explican la foto al pasar</li><li>Barra de secciones fija abajo</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Veterinarias, clínicas, ópticas y negocios con un servicio estrella</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-veterinaria/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABProducto%20estrella%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="bento">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-odontologia/" aria-label="Ver el ejemplo en vivo: Moderno en tarjetas">
+        <div class="pantalla"><img src="../assets/estilos/bento-d.webp" alt="Portada de una web en estilo moderno en tarjetas, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/bento-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con clínica dental</p>
+      <h2>Moderno en tarjetas</h2>
+      <p>La información en tarjetas blancas redondeadas de distintos tamaños, como las apps del celular. Cifras que se cuentan solas y todo muy ordenado.</p>
+      <ul class="rasgos"><li>Tarjetas redondeadas</li><li>Cifras animadas</li><li>Aspecto de aplicación</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Clínicas, consultorios, gimnasios, academias</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-odontologia/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABModerno%20en%20tarjetas%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="barbero">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-barberia/" aria-label="Ver el ejemplo en vivo: Tipográfico">
+        <div class="pantalla"><img src="../assets/estilos/barbero-d.webp" alt="Portada de una web en estilo tipográfico, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/barbero-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con barbería</p>
+      <h2>Tipográfico</h2>
+      <p>El nombre del negocio a todo el ancho de la pantalla, en letras gruesas, con fotos grandes y un solo color de acento. Directo y con carácter.</p>
+      <ul class="rasgos"><li>Nombre gigante</li><li>Blanco, negro y un color</li><li>Precios en columnas limpias</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Barberías, talleres, tatuadores</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-barberia/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABTipogr%C3%A1fico%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="osteria">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-restaurante/" aria-label="Ver el ejemplo en vivo: Clásico de revista">
+        <div class="pantalla"><img src="../assets/estilos/osteria-d.webp" alt="Portada de una web en estilo clásico de revista, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/osteria-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con restaurante</p>
+      <h2>Clásico de revista</h2>
+      <p>Fondo crema, letra con serifa como en una revista y la carta como un menú impreso. Cálido y elegante sin ser frío.</p>
+      <ul class="rasgos"><li>Letra de revista</li><li>Carta como menú impreso</li><li>Tonos crema</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Restaurantes, panaderías, hoteles pequeños</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-restaurante/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABCl%C3%A1sico%20de%20revista%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="floreria">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-floristeria/" aria-label="Ver el ejemplo en vivo: Natural y cálido">
+        <div class="pantalla"><img src="../assets/estilos/floreria-d.webp" alt="Portada de una web en estilo natural y cálido, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/floreria-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con floristería</p>
+      <h2>Natural y cálido</h2>
+      <p>Colores suaves, fotos de producto con precio y botón para pedir, como una tienda en línea sencilla. Se siente cercano y artesanal.</p>
+      <ul class="rasgos"><li>Tonos suaves</li><li>Productos con foto y precio</li><li>Pedido en pocos pasos</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Floristerías, tiendas, pastelerías</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-floristeria/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABNatural%20y%20c%C3%A1lido%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="vitrina">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-tienda/" aria-label="Ver el ejemplo en vivo: Tienda en línea">
+        <div class="pantalla"><img src="../assets/estilos/vitrina-d.webp" alt="Portada de una web en estilo tienda en línea, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/vitrina-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con tienda de accesorios</p>
+      <h2>Tienda en línea</h2>
+      <p>Como las tiendas de tecnología: el producto estrella en grande sobre fondo negro, colecciones que cambian sin recargar, compra rápida con colores y carrito lateral. El pedido llega por WhatsApp.</p>
+      <ul class="rasgos"><li>Carrito y pedido en línea</li><li>Producto estrella en la portada</li><li>Colores por producto</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Tiendas de accesorios, tecnología, ropa o regalos</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-tienda/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABTienda%20en%20l%C3%ADnea%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="persiana">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-bodegas/" aria-label="Ver el ejemplo en vivo: Persiana amarilla">
+        <div class="pantalla"><img src="../assets/estilos/persiana-d.webp" alt="Portada de una web en estilo persiana amarilla, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/persiana-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con mini bodegas</p>
+      <h2>Persiana amarilla</h2>
+      <p>Directo y útil: al bajar, la cámara entra a la bodega y la persiana sube. Guía de tamaños en 3D que se puede girar, pasos fijos al bajar y carrusel de opciones con precio.</p>
+      <ul class="rasgos"><li>Guía de tamaños en 3D</li><li>Persiana que se abre al bajar</li><li>Pedido con precio al mes</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Bodegas, parqueaderos, alquiler de equipos o cualquier servicio por tamaños</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-bodegas/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABPersiana%20amarilla%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="barro">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-ceramica/" aria-label="Ver el ejemplo en vivo: Taller artesanal">
+        <div class="pantalla"><img src="../assets/estilos/barro-d.webp" alt="Portada de una web en estilo taller artesanal, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/barro-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con taller de cerámica</p>
+      <h2>Taller artesanal</h2>
+      <p>Cálido y con mucho movimiento: la portada pasa de escena en escena al bajar, los paneles del taller se apilan, los pasos corren de lado y cada color tiene su franja a pantalla completa.</p>
+      <ul class="rasgos"><li>Portada en escenas al bajar</li><li>Clases con reserva en un clic</li><li>Franjas de color a pantalla completa</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Talleres, clases, academias de arte, cocina o música</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-ceramica/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABTaller%20artesanal%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="saque">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-tenis/" aria-label="Ver el ejemplo en vivo: Club de noche">
+        <div class="pantalla"><img src="../assets/estilos/saque-d.webp" alt="Portada de una web en estilo club de noche, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/saque-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con club de tenis</p>
+      <h2>Club de noche</h2>
+      <p>Oscuro y elegante: la portada es un video que avanza al bajar, del logo con la pelota al golpe y a las canchas iluminadas. Canchas con filtros por sede, tarifas en tarjetas y reserva por pasos.</p>
+      <ul class="rasgos"><li>Portada en video al bajar</li><li>Canchas con filtro por sede</li><li>Reserva por pasos con resumen</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Clubes de tenis o pádel, canchas sintéticas, gimnasios o cualquier lugar que alquile por horas</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-tenis/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABClub%20de%20noche%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="brasa">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-hamburguesas/" aria-label="Ver el ejemplo en vivo: Callejero y atrevido">
+        <div class="pantalla"><img src="../assets/estilos/brasa-d.webp" alt="Portada de una web en estilo callejero y atrevido, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/brasa-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con hamburguesería</p>
+      <h2>Callejero y atrevido</h2>
+      <p>Amarillo, negro y letras gruesas. Al bajar, la hamburguesa se desarma capa por capa, la carta corre de lado en tarjetas de colores y el nombre del negocio cierra la página en letras gigantes.</p>
+      <ul class="rasgos"><li>Hamburguesa que se desarma al bajar</li><li>Carta en tarjetas que corren de lado</li><li>Letras gruesas y calcomanías</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Hamburgueserías, comida rápida, pizzerías, perros calientes, food trucks y bares con cocina</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-hamburguesas/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABCallejero%20y%20atrevido%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="estilo" id="taller">
+  <div class="wrap e-grid">
+    <div class="equipos">
+      <a class="portatil" href="../ejemplo-celulares/" aria-label="Ver el ejemplo en vivo: Técnico y preciso">
+        <div class="pantalla"><img src="../assets/estilos/taller-d.webp" alt="Portada de una web en estilo técnico y preciso, en computador" width="1200" height="750" loading="lazy" decoding="async"></div>
+      </a>
+      <div class="celular" aria-hidden="true"><img src="../assets/estilos/taller-m.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="e-txt rv">
+      <p class="e-n">Estilo · ejemplo con reparación de celulares</p>
+      <h2>Técnico y preciso</h2>
+      <p>Gris claro, letras finas y detalles en rojo. Al bajar, un celular en 3D gira, pierde las grietas y se prende como nuevo. Fallas para escoger, equipos que corren de lado y preguntas frecuentes.</p>
+      <ul class="rasgos"><li>Celular en 3D que se repara al bajar</li><li>Buscador de fallas que lleva a la cita</li><li>Equipos en tarjetas que corren de lado</li></ul>
+      <p class="ideal"><b>Queda bien en:</b> Servicios técnicos de celulares y computadores, electrodomésticos, relojerías, ópticas o cualquier taller</p>
+      <div class="acc">
+        <a class="pill llena" href="../ejemplo-celulares/">Verlo en vivo <span aria-hidden="true">↗</span></a>
+        <a class="pill" href="https://wa.me/573138484784?text=Hola%2C%20me%20gust%C3%B3%20el%20estilo%20%C2%ABT%C3%A9cnico%20y%20preciso%C2%BB%20para%20la%20web%20de%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Quiero este estilo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <h2>¿No se decide?</h2>
+    <p>Cuéntenos qué hace su negocio y le recomendamos el estilo que mejor le queda. También podemos mezclar: los colores de uno con la forma de otro.</p>
+    <div class="acc"><a class="pill clara" href="https://wa.me/573138484784?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20web%20para%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Escribir por WhatsApp</a><a class="pill clara" href="../#precios">Ver precios</a></div>
+  </div>
+</section>
+<footer><div class="wrap">Salón Digital · Bogotá · © 2026</div></footer>
+<script>
+(function(){
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".rv,.equipos").forEach(function(e){ e.classList.add("in"); }); return;
+  }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, {rootMargin: "0px 0px -10% 0px"});
+  document.querySelectorAll(".rv,.equipos").forEach(function(e){ io.observe(e); });
+})();
+</script>
+</body>
+</html>
